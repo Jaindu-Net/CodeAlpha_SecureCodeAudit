@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+*.whl
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Testing & linters
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyrefly_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+
+# Local SecureCodeAudit runtime artifacts & databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+*.patch
+self-audit.sarif
+audit.sarif
+.scaudit/
+sbx_*/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# OS / Editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
