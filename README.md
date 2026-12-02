@@ -1,4 +1,4 @@
-# SecureCodeAudit (`scaudit`)
+# SecureCodeAudit (`Scaudit`)
 
 > **Local, Privacy-First Static Application Security Testing (SAST) Platform with Web Dashboard & CLI**
 
