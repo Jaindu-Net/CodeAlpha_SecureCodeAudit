@@ -1,0 +1,1063 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecureCodeAudit",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/CodeAlpha_SecureCodeAudit",
+          "rules": [
+            {
+              "id": "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.sql-string-formatting",
+              "name": "Sql String Formatting",
+              "shortDescription": {
+                "text": "Sql String Formatting"
+              },
+              "fullDescription": {
+                "text": "String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables."
+              },
+              "help": {
+                "text": "Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).\nUse ORM query builders safely without raw SQL string interpolation.\nApply least-privilege database roles for the application connection."
+              },
+              "properties": {
+                "tags": [
+                  "sql-injection",
+                  "CWE-89",
+                  "A05:2025"
+                ],
+                "security-severity": "9.4"
+              }
+            },
+            {
+              "id": "B201",
+              "name": "Flask Debug True",
+              "shortDescription": {
+                "text": "Flask Debug True"
+              },
+              "fullDescription": {
+                "text": "Production web frameworks running with debug=True expose detailed stack traces, environment secrets, and interactive debugging consoles capable of remote code execution."
+              },
+              "help": {
+                "text": "Disable debug=True in production and control development mode via explicit env flags defaulting to False.\nBind development servers to 127.0.0.1 rather than 0.0.0.0."
+              },
+              "properties": {
+                "tags": [
+                  "debug-enabled",
+                  "CWE-489",
+                  "A02:2025"
+                ],
+                "security-severity": "9.4"
+              }
+            },
+            {
+              "id": "detect-secrets.secret-keyword",
+              "name": "Hardcoded secret (Secret Keyword)",
+              "shortDescription": {
+                "text": "Hardcoded secret (Secret Keyword)"
+              },
+              "fullDescription": {
+                "text": "Credentials, private keys, or API tokens committed to source code can be extracted from repositories, build artifacts, and logs to hijack external services."
+              },
+              "help": {
+                "text": "Revoke and rotate the exposed credential immediately.\nLoad secrets exclusively from environment variables or a dedicated secrets manager.\nAdd pre-commit secret scanning hooks to block future commits."
+              },
+              "properties": {
+                "tags": [
+                  "hardcoded-secret",
+                  "CWE-798",
+                  "A07:2025"
+                ],
+                "security-severity": "9.1"
+              }
+            },
+            {
+              "id": "B113",
+              "name": "Request Without Timeout",
+              "shortDescription": {
+                "text": "Request Without Timeout"
+              },
+              "fullDescription": {
+                "text": "Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface."
+              },
+              "help": {
+                "text": "Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively."
+              },
+              "properties": {
+                "tags": [
+                  "python-security",
+                  "CWE-400",
+                  "A06:2025"
+                ],
+                "security-severity": "4.8"
+              }
+            },
+            {
+              "id": "B108",
+              "name": "Hardcoded Tmp Directory",
+              "shortDescription": {
+                "text": "Hardcoded Tmp Directory"
+              },
+              "fullDescription": {
+                "text": "tempfile.mktemp() creates a race window between filename generation and opening, enabling local symlink/TOCTOU file overwrite attacks."
+              },
+              "help": {
+                "text": "Replace tempfile.mktemp() with tempfile.NamedTemporaryFile() or tempfile.TemporaryDirectory()."
+              },
+              "properties": {
+                "tags": [
+                  "insecure-temp-file",
+                  "CWE-377",
+                  "A06:2025"
+                ],
+                "security-severity": "3.6"
+              }
+            },
+            {
+              "id": "B603",
+              "name": "Subprocess Without Shell Equals True",
+              "shortDescription": {
+                "text": "Subprocess Without Shell Equals True"
+              },
+              "fullDescription": {
+                "text": "Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account."
+              },
+              "help": {
+                "text": "Pass commands as an explicit argument list to subprocess.run(..., shell=False).\nValidate and allowlist any user-controlled arguments (filenames, flags) strictly.\nAvoid os.system(), os.popen(), and child_process.exec() entirely."
+              },
+              "properties": {
+                "tags": [
+                  "command-injection",
+                  "CWE-78",
+                  "A05:2025"
+                ],
+                "security-severity": "9.8"
+              }
+            },
+            {
+              "id": "B311",
+              "name": "Blacklist",
+              "shortDescription": {
+                "text": "Blacklist"
+              },
+              "fullDescription": {
+                "text": "Python's standard `random` module uses Mersenne Twister, whose state can be reconstructed from observed outputs to predict reset tokens or session IDs."
+              },
+              "help": {
+                "text": "Replace random.* with the stdlib `secrets` module (secrets.token_urlsafe, secrets.randbelow) for tokens, keys, and OTPs."
+              },
+              "properties": {
+                "tags": [
+                  "weak-randomness",
+                  "CWE-330",
+                  "A04:2025"
+                ],
+                "security-severity": "4.8"
+              }
+            },
+            {
+              "id": "B110",
+              "name": "Try Except Pass",
+              "shortDescription": {
+                "text": "Try Except Pass"
+              },
+              "fullDescription": {
+                "text": "Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface."
+              },
+              "help": {
+                "text": "Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively."
+              },
+              "properties": {
+                "tags": [
+                  "except-pass",
+                  "CWE-703",
+                  "A10:2025"
+                ],
+                "security-severity": "2.5"
+              }
+            },
+            {
+              "id": "B404",
+              "name": "Blacklist",
+              "shortDescription": {
+                "text": "Blacklist"
+              },
+              "fullDescription": {
+                "text": "Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account."
+              },
+              "help": {
+                "text": "Pass commands as an explicit argument list to subprocess.run(..., shell=False).\nValidate and allowlist any user-controlled arguments (filenames, flags) strictly.\nAvoid os.system(), os.popen(), and child_process.exec() entirely."
+              },
+              "properties": {
+                "tags": [
+                  "command-injection",
+                  "CWE-78",
+                  "A05:2025"
+                ],
+                "security-severity": "9.8"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.sql-string-formatting",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Dynamically formatted SQL passed to database execute(). Use parameterized placeholders."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "db.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 19,
+                  "startColumn": 9,
+                  "endColumn": 103
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9d973fc1d07914a3"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "consensusCount": 3,
+            "detectedBy": [
+              "semgrep",
+              "ast_python",
+              "bandit"
+            ],
+            "cweId": "CWE-89",
+            "owaspCategory": "A05:2025 - Injection",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.4,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.sql-string-formatting",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Dynamically formatted SQL passed to database execute(). Use parameterized placeholders."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "db_init.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 20,
+                  "startColumn": 9,
+                  "endColumn": 151
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f58b87cf0aad5970"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "consensusCount": 3,
+            "detectedBy": [
+              "semgrep",
+              "ast_python",
+              "bandit"
+            ],
+            "cweId": "CWE-89",
+            "owaspCategory": "A05:2025 - Injection",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.4,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.sql-string-formatting",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Dynamically formatted SQL passed to database execute(). Use parameterized placeholders."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "libuser.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "endLine": 12,
+                  "startColumn": 12,
+                  "endColumn": 113
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "735ec7873ce870a5"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "consensusCount": 3,
+            "detectedBy": [
+              "semgrep",
+              "ast_python",
+              "bandit"
+            ],
+            "cweId": "CWE-89",
+            "owaspCategory": "A05:2025 - Injection",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.4,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.sql-string-formatting",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Dynamically formatted SQL passed to database execute(). Use parameterized placeholders."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "libuser.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 25,
+                  "startColumn": 5,
+                  "endColumn": 161
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "735ec7873ce870a5"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "consensusCount": 3,
+            "detectedBy": [
+              "semgrep",
+              "ast_python",
+              "bandit"
+            ],
+            "cweId": "CWE-89",
+            "owaspCategory": "A05:2025 - Injection",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.4,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.sql-string-formatting",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Dynamically formatted SQL passed to database execute(). Use parameterized placeholders."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "libuser.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 53,
+                  "endLine": 53,
+                  "startColumn": 5,
+                  "endColumn": 99
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "735ec7873ce870a5"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "consensusCount": 3,
+            "detectedBy": [
+              "semgrep",
+              "ast_python",
+              "bandit"
+            ],
+            "cweId": "CWE-89",
+            "owaspCategory": "A05:2025 - Injection",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.4,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B201",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vulpy-ssl.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 29,
+                  "endColumn": 86
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ccba2730b30c9881"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "consensusCount": 3,
+            "detectedBy": [
+              "bandit",
+              "ast_python",
+              "semgrep"
+            ],
+            "cweId": "CWE-489",
+            "owaspCategory": "A02:2025 - Security Misconfiguration",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.4,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B201",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vulpy.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 55,
+                  "endLine": 55,
+                  "endColumn": 71
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0570781be8a7b10a"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "consensusCount": 3,
+            "detectedBy": [
+              "bandit",
+              "ast_python",
+              "semgrep"
+            ],
+            "cweId": "CWE-489",
+            "owaspCategory": "A02:2025 - Security Misconfiguration",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.4,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "detect-secrets.secret-keyword",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "detect-secrets flagged a potential Secret Keyword (value masked)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vulpy-ssl.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "57ce727e542788fe"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "consensusCount": 2,
+            "detectedBy": [
+              "secrets",
+              "bandit"
+            ],
+            "cweId": "CWE-798",
+            "owaspCategory": "A07:2025 - Authentication Failures",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.1,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "detect-secrets.secret-keyword",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "detect-secrets flagged a potential Secret Keyword (value masked)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vulpy.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ecf7bf10602ff036"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "consensusCount": 2,
+            "detectedBy": [
+              "secrets",
+              "bandit"
+            ],
+            "cweId": "CWE-798",
+            "owaspCategory": "A07:2025 - Authentication Failures",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.1,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B113",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Call to requests without timeout"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api_list.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "endLine": 10,
+                  "startColumn": 8,
+                  "endColumn": 74
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f62aeae1950b8f0f"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "low",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-400",
+            "owaspCategory": "A06:2025 - Insecure Design",
+            "cvssVersion": "3.1",
+            "cvssScore": 4.8,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B108",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Probable insecure usage of temp file/directory."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api_post.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "endLine": 6,
+                  "startColumn": 20,
+                  "endColumn": 42
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0c504af80062ac70"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "medium",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-377",
+            "owaspCategory": "A06:2025 - Insecure Design",
+            "cvssVersion": "3.1",
+            "cvssScore": 3.6,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B113",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Call to requests without timeout"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api_post.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16,
+                  "startColumn": 12,
+                  "endColumn": 107
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bc38b75d59826a66"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "low",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-400",
+            "owaspCategory": "A06:2025 - Insecure Design",
+            "cvssVersion": "3.1",
+            "cvssScore": 4.8,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B113",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Call to requests without timeout"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api_post.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "endLine": 30,
+                  "startColumn": 8,
+                  "endColumn": 109
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7a6b141305df7e93"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "low",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-400",
+            "owaspCategory": "A06:2025 - Insecure Design",
+            "cvssVersion": "3.1",
+            "cvssScore": 4.8,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B108",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Probable insecure usage of temp file/directory."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "libapi.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16,
+                  "startColumn": 18,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4bb2f2fbeda9ad80"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "medium",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-377",
+            "owaspCategory": "A06:2025 - Insecure Design",
+            "cvssVersion": "3.1",
+            "cvssScore": 3.6,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B108",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Probable insecure usage of temp file/directory."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "libapi.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 20,
+                  "startColumn": 14,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7d2f13ee55173f22"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "medium",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-377",
+            "owaspCategory": "A06:2025 - Insecure Design",
+            "cvssVersion": "3.1",
+            "cvssScore": 3.6,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B108",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Probable insecure usage of temp file/directory."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "libapi.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33,
+                  "startColumn": 18,
+                  "endColumn": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e6314e2e6094590f"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "medium",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-377",
+            "owaspCategory": "A06:2025 - Insecure Design",
+            "cvssVersion": "3.1",
+            "cvssScore": 3.6,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B108",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Probable insecure usage of temp file/directory."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vulpy-ssl.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 29,
+                  "startColumn": 51,
+                  "endColumn": 67
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4932f69d2a09eb36"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "medium",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-377",
+            "owaspCategory": "A06:2025 - Insecure Design",
+            "cvssVersion": "3.1",
+            "cvssScore": 3.6,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B603",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "subprocess call - check for execution of untrusted input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "brute.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 21,
+                  "startColumn": 13,
+                  "endColumn": 85
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c33403307b6d018c"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-78",
+            "owaspCategory": "A05:2025 - Injection",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.8,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B311",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "Standard pseudo-random generators are not suitable for security/cryptographic purposes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "libapi.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "endLine": 14,
+                  "startColumn": 29,
+                  "endColumn": 53
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "af3d4095ea156f13"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-330",
+            "owaspCategory": "A04:2025 - Cryptographic Failures",
+            "cvssVersion": "3.1",
+            "cvssScore": 4.8,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B110",
+          "ruleIndex": 7,
+          "level": "note",
+          "message": {
+            "text": "Try, Except, Pass detected."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "libsession.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 22,
+                  "startColumn": 4,
+                  "endColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "dc78ee5a020a19f9"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-703",
+            "owaspCategory": "A10:2025 - Mishandling of Exceptional Conditions",
+            "cvssVersion": "3.1",
+            "cvssScore": 2.5,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B404",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Consider possible security implications associated with the subprocess module."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "brute.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "endLine": 3,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9e45444c39929898"
+          },
+          "properties": {
+            "severity": "info",
+            "confidence": "high",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-78",
+            "owaspCategory": "A05:2025 - Injection",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.8,
+            "triageStatus": "open"
+          }
+        }
+      ],
+      "properties": {
+        "scanId": "scn_638abe0fa8b0",
+        "projectName": "bad",
+        "grade": "F",
+        "score": 5.6
+      }
+    }
+  ]
+}

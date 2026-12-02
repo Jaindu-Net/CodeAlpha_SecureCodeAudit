@@ -1,0 +1,617 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "SecureCodeAudit",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/CodeAlpha_SecureCodeAudit",
+          "rules": [
+            {
+              "id": "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.sql-string-formatting",
+              "name": "Sql String Formatting",
+              "shortDescription": {
+                "text": "Sql String Formatting"
+              },
+              "fullDescription": {
+                "text": "String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables."
+              },
+              "help": {
+                "text": "Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).\nUse ORM query builders safely without raw SQL string interpolation.\nApply least-privilege database roles for the application connection."
+              },
+              "properties": {
+                "tags": [
+                  "sql-injection",
+                  "CWE-89",
+                  "A05:2025"
+                ],
+                "security-severity": "9.4"
+              }
+            },
+            {
+              "id": "B608",
+              "name": "Hardcoded Sql Expressions",
+              "shortDescription": {
+                "text": "Hardcoded Sql Expressions"
+              },
+              "fullDescription": {
+                "text": "String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables."
+              },
+              "help": {
+                "text": "Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).\nUse ORM query builders safely without raw SQL string interpolation.\nApply least-privilege database roles for the application connection."
+              },
+              "properties": {
+                "tags": [
+                  "sql-injection",
+                  "CWE-89",
+                  "A05:2025"
+                ],
+                "security-severity": "9.4"
+              }
+            },
+            {
+              "id": "ast.python.ssti-or-xss",
+              "name": "Potential XSS / Template Injection via Markup()",
+              "shortDescription": {
+                "text": "Potential XSS / Template Injection via Markup()"
+              },
+              "fullDescription": {
+                "text": "Unescaped user input rendered into HTML templates or DOM sinks (innerHTML, mark_safe, render_template_string) executes attacker JavaScript in victim browsers."
+              },
+              "help": {
+                "text": "Rely on auto-escaping template engines (Jinja2 render_template with context variables).\nAvoid mark_safe(), Markup(), and element.innerHTML with untrusted values; use textContent.\nEnforce a strict Content-Security-Policy (CSP) header."
+              },
+              "properties": {
+                "tags": [
+                  "xss",
+                  "CWE-79",
+                  "A05:2025"
+                ],
+                "security-severity": "6.1"
+              }
+            },
+            {
+              "id": "detect-secrets.secret-keyword",
+              "name": "Hardcoded secret (Secret Keyword)",
+              "shortDescription": {
+                "text": "Hardcoded secret (Secret Keyword)"
+              },
+              "fullDescription": {
+                "text": "Credentials, private keys, or API tokens committed to source code can be extracted from repositories, build artifacts, and logs to hijack external services."
+              },
+              "help": {
+                "text": "Revoke and rotate the exposed credential immediately.\nLoad secrets exclusively from environment variables or a dedicated secrets manager.\nAdd pre-commit secret scanning hooks to block future commits."
+              },
+              "properties": {
+                "tags": [
+                  "hardcoded-secret",
+                  "CWE-798",
+                  "A07:2025"
+                ],
+                "security-severity": "9.1"
+              }
+            },
+            {
+              "id": "B104",
+              "name": "Hardcoded Bind All Interfaces",
+              "shortDescription": {
+                "text": "Hardcoded Bind All Interfaces"
+              },
+              "fullDescription": {
+                "text": "Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface."
+              },
+              "help": {
+                "text": "Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively."
+              },
+              "properties": {
+                "tags": [
+                  "hardcoded-bind-all",
+                  "CWE-605",
+                  "A06:2025"
+                ],
+                "security-severity": "4.8"
+              }
+            },
+            {
+              "id": "B603",
+              "name": "Subprocess Without Shell Equals True",
+              "shortDescription": {
+                "text": "Subprocess Without Shell Equals True"
+              },
+              "fullDescription": {
+                "text": "Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account."
+              },
+              "help": {
+                "text": "Pass commands as an explicit argument list to subprocess.run(..., shell=False).\nValidate and allowlist any user-controlled arguments (filenames, flags) strictly.\nAvoid os.system(), os.popen(), and child_process.exec() entirely."
+              },
+              "properties": {
+                "tags": [
+                  "command-injection",
+                  "CWE-78",
+                  "A05:2025"
+                ],
+                "security-severity": "9.8"
+              }
+            },
+            {
+              "id": "B404",
+              "name": "Blacklist",
+              "shortDescription": {
+                "text": "Blacklist"
+              },
+              "fullDescription": {
+                "text": "Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account."
+              },
+              "help": {
+                "text": "Pass commands as an explicit argument list to subprocess.run(..., shell=False).\nValidate and allowlist any user-controlled arguments (filenames, flags) strictly.\nAvoid os.system(), os.popen(), and child_process.exec() entirely."
+              },
+              "properties": {
+                "tags": [
+                  "command-injection",
+                  "CWE-78",
+                  "A05:2025"
+                ],
+                "security-severity": "9.8"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.sql-string-formatting",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Dynamically formatted SQL passed to database execute(). Use parameterized placeholders."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "storage/repository.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 424,
+                  "endLine": 427,
+                  "startColumn": 20,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0a3a4eaf71ef41d9"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "consensusCount": 3,
+            "detectedBy": [
+              "semgrep",
+              "ast_python",
+              "bandit"
+            ],
+            "cweId": "CWE-89",
+            "owaspCategory": "A05:2025 - Injection",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.4,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.sql-string-formatting",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Dynamically formatted SQL passed to database execute(). Use parameterized placeholders."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "storage/repository.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 431,
+                  "endLine": 434,
+                  "startColumn": 13,
+                  "endColumn": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "02aa5cf14dde07a1"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "consensusCount": 3,
+            "detectedBy": [
+              "semgrep",
+              "ast_python",
+              "bandit"
+            ],
+            "cweId": "CWE-89",
+            "owaspCategory": "A05:2025 - Injection",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.4,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B608",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Dynamically formatted SQL passed to database execute(). Use parameterized placeholders."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "storage/repository.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 388,
+                  "endLine": 391,
+                  "startColumn": 16,
+                  "endColumn": 45
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ca0e3a9055354193"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "consensusCount": 2,
+            "detectedBy": [
+              "bandit",
+              "ast_python"
+            ],
+            "cweId": "CWE-89",
+            "owaspCategory": "A05:2025 - Injection",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.4,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "ast.python.ssti-or-xss",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "endLine": 38,
+                  "startColumn": 11,
+                  "endColumn": 94
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8399754d1befb488"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "consensusCount": 2,
+            "detectedBy": [
+              "ast_python",
+              "bandit"
+            ],
+            "cweId": "CWE-79",
+            "owaspCategory": "A05:2025 - Injection",
+            "cvssVersion": "3.1",
+            "cvssScore": 6.1,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "ast.python.ssti-or-xss",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "endLine": 45,
+                  "startColumn": 11,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "93893bda9c5c0945"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "consensusCount": 2,
+            "detectedBy": [
+              "ast_python",
+              "bandit"
+            ],
+            "cweId": "CWE-79",
+            "owaspCategory": "A05:2025 - Injection",
+            "cvssVersion": "3.1",
+            "cvssScore": 6.1,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "ast.python.ssti-or-xss",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/app.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 91,
+                  "endLine": 91,
+                  "startColumn": 11,
+                  "endColumn": 32
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2fac141d62d80774"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "high",
+            "consensusCount": 2,
+            "detectedBy": [
+              "ast_python",
+              "bandit"
+            ],
+            "cweId": "CWE-79",
+            "owaspCategory": "A05:2025 - Injection",
+            "cvssVersion": "3.1",
+            "cvssScore": 6.1,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "detect-secrets.secret-keyword",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "detect-secrets flagged a potential Secret Keyword (value masked)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "normalize/mappers.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3920f91e6065468c"
+          },
+          "properties": {
+            "severity": "high",
+            "confidence": "medium",
+            "consensusCount": 1,
+            "detectedBy": [
+              "secrets"
+            ],
+            "cweId": "CWE-798",
+            "owaspCategory": "A07:2025 - Authentication Failures",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.1,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B104",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Possible binding to all interfaces."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzers/ast_python.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 359,
+                  "endLine": 359,
+                  "startColumn": 90,
+                  "endColumn": 99
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d37d66951dc7be13"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "medium",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-605",
+            "owaspCategory": "A06:2025 - Insecure Design",
+            "cvssVersion": "3.1",
+            "cvssScore": 4.8,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B104",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Possible binding to all interfaces."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cli/cmd_dashboard.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 61,
+                  "endLine": 61,
+                  "startColumn": 42,
+                  "endColumn": 51
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8aac385f3222559a"
+          },
+          "properties": {
+            "severity": "medium",
+            "confidence": "medium",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-605",
+            "owaspCategory": "A06:2025 - Insecure Design",
+            "cvssVersion": "3.1",
+            "cvssScore": 4.8,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B603",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "subprocess call - check for execution of untrusted input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzers/base.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 117,
+                  "endLine": 119,
+                  "startColumn": 20,
+                  "endColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "02d8ab5a7e90e5be"
+          },
+          "properties": {
+            "severity": "low",
+            "confidence": "high",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-78",
+            "owaspCategory": "A05:2025 - Injection",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.8,
+            "triageStatus": "open"
+          }
+        },
+        {
+          "ruleId": "B404",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "Consider possible security implications associated with the subprocess module."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "analyzers/base.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "endLine": 6,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "25ef5c007b4bb6d2"
+          },
+          "properties": {
+            "severity": "info",
+            "confidence": "high",
+            "consensusCount": 1,
+            "detectedBy": [
+              "bandit"
+            ],
+            "cweId": "CWE-78",
+            "owaspCategory": "A05:2025 - Injection",
+            "cvssVersion": "3.1",
+            "cvssScore": 9.8,
+            "triageStatus": "open"
+          }
+        }
+      ],
+      "properties": {
+        "scanId": "scn_937072e1fa15",
+        "projectName": "scaudit",
+        "grade": "C",
+        "score": 74.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,1553 @@
+{
+  "scan_id": "scn_ba41266068a9",
+  "project_name": "bad",
+  "target_type": "folder",
+  "target_display": "%TEMP%\\vulpy_audit\\bad",
+  "created_at": "2026-12-02T08:19:50+00:00",
+  "duration_ms": 5534,
+  "offline_mode": false,
+  "score_breakdown": {
+    "score": 5.6,
+    "grade": "F",
+    "kloc": 0.785,
+    "active_weighted_points": 90.75,
+    "penalty": 94.44,
+    "caps_applied": [],
+    "severity_counts": {
+      "critical": 0,
+      "high": 9,
+      "medium": 8,
+      "low": 3,
+      "info": 1
+    }
+  },
+  "total_files": 35,
+  "total_loc": 785,
+  "languages": {
+    "Python": 18,
+    "JavaScript": 3,
+    "HTML": 14
+  },
+  "files": [
+    {
+      "rel_path": "libuser.py",
+      "language": "Python",
+      "loc": 38,
+      "size_bytes": 1452,
+      "risk_score": 96.0,
+      "finding_count": 3
+    },
+    {
+      "rel_path": "vulpy-ssl.py",
+      "language": "Python",
+      "loc": 20,
+      "size_bytes": 750,
+      "risk_score": 73.0,
+      "finding_count": 3
+    },
+    {
+      "rel_path": "vulpy.py",
+      "language": "Python",
+      "loc": 42,
+      "size_bytes": 1397,
+      "risk_score": 64.0,
+      "finding_count": 2
+    },
+    {
+      "rel_path": "db.py",
+      "language": "Python",
+      "loc": 18,
+      "size_bytes": 657,
+      "risk_score": 32.0,
+      "finding_count": 1
+    },
+    {
+      "rel_path": "db_init.py",
+      "language": "Python",
+      "loc": 33,
+      "size_bytes": 1085,
+      "risk_score": 32.0,
+      "finding_count": 1
+    },
+    {
+      "rel_path": "libapi.py",
+      "language": "Python",
+      "loc": 22,
+      "size_bytes": 782,
+      "risk_score": 31.0,
+      "finding_count": 4
+    },
+    {
+      "rel_path": "api_post.py",
+      "language": "Python",
+      "loc": 23,
+      "size_bytes": 1008,
+      "risk_score": 21.0,
+      "finding_count": 3
+    },
+    {
+      "rel_path": "api_list.py",
+      "language": "Python",
+      "loc": 14,
+      "size_bytes": 448,
+      "risk_score": 6.0,
+      "finding_count": 1
+    },
+    {
+      "rel_path": "brute.py",
+      "language": "Python",
+      "loc": 20,
+      "size_bytes": 478,
+      "risk_score": 4.0,
+      "finding_count": 2
+    },
+    {
+      "rel_path": "libsession.py",
+      "language": "Python",
+      "loc": 20,
+      "size_bytes": 654,
+      "risk_score": 4.0,
+      "finding_count": 1
+    },
+    {
+      "rel_path": "libmfa.py",
+      "language": "Python",
+      "loc": 64,
+      "size_bytes": 2406,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "libposts.py",
+      "language": "Python",
+      "loc": 19,
+      "size_bytes": 799,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "mod_api.py",
+      "language": "Python",
+      "loc": 50,
+      "size_bytes": 1782,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "mod_csp.py",
+      "language": "Python",
+      "loc": 5,
+      "size_bytes": 217,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "mod_hello.py",
+      "language": "Python",
+      "loc": 5,
+      "size_bytes": 200,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "mod_mfa.py",
+      "language": "Python",
+      "loc": 42,
+      "size_bytes": 1746,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "mod_posts.py",
+      "language": "Python",
+      "loc": 23,
+      "size_bytes": 896,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "mod_user.py",
+      "language": "Python",
+      "loc": 55,
+      "size_bytes": 2646,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "payloads/cookie.js",
+      "language": "JavaScript",
+      "loc": 1,
+      "size_bytes": 70,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "payloads/hello.html",
+      "language": "HTML",
+      "loc": 7,
+      "size_bytes": 176,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "payloads/keylogger.js",
+      "language": "JavaScript",
+      "loc": 13,
+      "size_bytes": 359,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "payloads/payload.js",
+      "language": "JavaScript",
+      "loc": 1,
+      "size_bytes": 12,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/csp.html",
+      "language": "HTML",
+      "loc": 40,
+      "size_bytes": 1458,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/footer.html",
+      "language": "HTML",
+      "loc": 4,
+      "size_bytes": 119,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/head.html",
+      "language": "HTML",
+      "loc": 25,
+      "size_bytes": 835,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/messages.html",
+      "language": "HTML",
+      "loc": 11,
+      "size_bytes": 448,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/mfa.disable.html",
+      "language": "HTML",
+      "loc": 6,
+      "size_bytes": 290,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/mfa.enable.html",
+      "language": "HTML",
+      "loc": 14,
+      "size_bytes": 619,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/navbar.html",
+      "language": "HTML",
+      "loc": 16,
+      "size_bytes": 775,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/posts.view.html",
+      "language": "HTML",
+      "loc": 36,
+      "size_bytes": 1269,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/user.chpasswd.html",
+      "language": "HTML",
+      "loc": 16,
+      "size_bytes": 744,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/user.create.html",
+      "language": "HTML",
+      "loc": 22,
+      "size_bytes": 970,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/user.login.html",
+      "language": "HTML",
+      "loc": 19,
+      "size_bytes": 814,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/user.login.mfa.html",
+      "language": "HTML",
+      "loc": 21,
+      "size_bytes": 965,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/welcome.html",
+      "language": "HTML",
+      "loc": 20,
+      "size_bytes": 736,
+      "risk_score": 0.0,
+      "finding_count": 0
+    }
+  ],
+  "skipped_files": [
+    {
+      "rel_path": ".gitignore",
+      "reason": "unsupported_extension",
+      "detail": "Extension '(none)' is unsupported."
+    },
+    {
+      "rel_path": "csp.txt",
+      "reason": "unsupported_extension",
+      "detail": "Extension '.txt' is unsupported."
+    },
+    {
+      "rel_path": "static/background.png",
+      "reason": "binary_file",
+      "detail": "Binary asset skipped."
+    },
+    {
+      "rel_path": "static/background.xcf",
+      "reason": "binary_file",
+      "detail": "Binary asset skipped."
+    },
+    {
+      "rel_path": "static/font-awesome.min.css",
+      "reason": "unsupported_extension",
+      "detail": "Extension '.css' is unsupported."
+    },
+    {
+      "rel_path": "static/w3.css",
+      "reason": "unsupported_extension",
+      "detail": "Extension '.css' is unsupported."
+    }
+  ],
+  "tool_runs": [
+    {
+      "tool_name": "bandit",
+      "status": "success",
+      "tool_version": "__main__.py 1.9.4",
+      "duration_ms": 739,
+      "finding_count": 22,
+      "error_message": ""
+    },
+    {
+      "tool_name": "semgrep",
+      "status": "success",
+      "tool_version": "semgrep 1.187.0",
+      "duration_ms": 4566,
+      "finding_count": 7,
+      "error_message": ""
+    },
+    {
+      "tool_name": "secrets",
+      "status": "success",
+      "tool_version": "detect-secrets installed + regex/entropy",
+      "duration_ms": 326,
+      "finding_count": 2,
+      "error_message": ""
+    },
+    {
+      "tool_name": "deps",
+      "status": "skipped",
+      "tool_version": "static-manifest + OSV API v1",
+      "duration_ms": 0,
+      "finding_count": 0,
+      "error_message": "No dependency manifests or lockfiles detected."
+    },
+    {
+      "tool_name": "ast_python",
+      "status": "success",
+      "tool_version": "stdlib ast (Python 3.13.13)",
+      "duration_ms": 16,
+      "finding_count": 7,
+      "error_message": ""
+    }
+  ],
+  "findings": [
+    {
+      "id": "fnd_ee4003a176be",
+      "fingerprint": "9d973fc1d07914a3",
+      "title": "Sql String Formatting",
+      "vuln_family": "sql-injection",
+      "severity": "high",
+      "confidence": "high",
+      "consensus_count": 3,
+      "detected_by": [
+        "semgrep",
+        "ast_python",
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.sql-string-formatting",
+        "ast.python.sql-injection",
+        "B608"
+      ],
+      "location": {
+        "rel_path": "db.py",
+        "start_line": 19,
+        "end_line": 19,
+        "start_col": 9,
+        "end_col": 103,
+        "snippet_masked": "17: \n18:     for u,p in users:\n19:         c.execute(\"INSERT INTO users (user, password, failures) VALUES ('%s', '%s', '%d')\" %(u, p, 0))\n20: \n21:     conn.commit()"
+      },
+      "cwe_id": "CWE-89",
+      "cwe_name": "Improper Neutralization of Special Elements in an SQL Command (SQLi)",
+      "owasp_category": "A05:2025 - Injection",
+      "owasp_2021_alias": "A03:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 9.4,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L",
+      "cvss_justification": "CVSS v3.1: Unparameterized SQL allows unauthorized database extraction and modification.",
+      "description": "Dynamically formatted SQL passed to database execute(). Use parameterized placeholders.",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.",
+        "remediation_steps": [
+          "Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).",
+          "Use ORM query builders safely without raw SQL string interpolation.",
+          "Apply least-privilege database roles for the application connection."
+        ],
+        "insecure_example": "cursor.execute(f\"SELECT * FROM users WHERE username = '{username}'\")",
+        "secure_example": "cursor.execute(\"SELECT * FROM users WHERE username = ?\", (username,))",
+        "references": [
+          "https://owasp.org/Top10/",
+          "https://cwe.mitre.org/data/definitions/89.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_b178eda47b91",
+      "fingerprint": "f58b87cf0aad5970",
+      "title": "Sql String Formatting",
+      "vuln_family": "sql-injection",
+      "severity": "high",
+      "confidence": "high",
+      "consensus_count": 3,
+      "detected_by": [
+        "semgrep",
+        "ast_python",
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.sql-string-formatting",
+        "ast.python.sql-injection",
+        "B608"
+      ],
+      "location": {
+        "rel_path": "db_init.py",
+        "start_line": 20,
+        "end_line": 20,
+        "start_col": 9,
+        "end_col": 151,
+        "snippet_masked": "18: \n19:     for u,p in users:\n20:         c.execute(\"INSERT INTO users (username, password, failures, mfa_enabled, mfa_secret) VALUES ('%s', '%s', '%d', '%d', '%s')\" %(u, p, 0, 0, ''))\n21: \n22:     conn.commit()"
+      },
+      "cwe_id": "CWE-89",
+      "cwe_name": "Improper Neutralization of Special Elements in an SQL Command (SQLi)",
+      "owasp_category": "A05:2025 - Injection",
+      "owasp_2021_alias": "A03:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 9.4,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L",
+      "cvss_justification": "CVSS v3.1: Unparameterized SQL allows unauthorized database extraction and modification.",
+      "description": "Dynamically formatted SQL passed to database execute(). Use parameterized placeholders.",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.",
+        "remediation_steps": [
+          "Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).",
+          "Use ORM query builders safely without raw SQL string interpolation.",
+          "Apply least-privilege database roles for the application connection."
+        ],
+        "insecure_example": "cursor.execute(f\"SELECT * FROM users WHERE username = '{username}'\")",
+        "secure_example": "cursor.execute(\"SELECT * FROM users WHERE username = ?\", (username,))",
+        "references": [
+          "https://owasp.org/Top10/",
+          "https://cwe.mitre.org/data/definitions/89.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_e866acdb3b0a",
+      "fingerprint": "735ec7873ce870a5",
+      "title": "Sql String Formatting",
+      "vuln_family": "sql-injection",
+      "severity": "high",
+      "confidence": "high",
+      "consensus_count": 3,
+      "detected_by": [
+        "semgrep",
+        "ast_python",
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.sql-string-formatting",
+        "ast.python.sql-injection",
+        "B608"
+      ],
+      "location": {
+        "rel_path": "libuser.py",
+        "start_line": 12,
+        "end_line": 12,
+        "start_col": 12,
+        "end_col": 113,
+        "snippet_masked": "10:     c = conn.cursor()\n11: \n12:     user = c.execute(\"SELECT * FROM users WHERE username = '{}' and password = '{}'\".format(username, password)).fetchone()\n13: \n14:     if user:"
+      },
+      "cwe_id": "CWE-89",
+      "cwe_name": "Improper Neutralization of Special Elements in an SQL Command (SQLi)",
+      "owasp_category": "A05:2025 - Injection",
+      "owasp_2021_alias": "A03:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 9.4,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L",
+      "cvss_justification": "CVSS v3.1: Unparameterized SQL allows unauthorized database extraction and modification.",
+      "description": "Dynamically formatted SQL passed to database execute(). Use parameterized placeholders.",
+      "taint_trace": [
+        {
+          "line": 12,
+          "symbol": "password",
+          "excerpt": "user = c.execute(\"SELECT * FROM users WHERE username = '{}' and password = '{}'\".format(username, password)).fetchone()",
+          "role": "source"
+        },
+        {
+          "line": 12,
+          "symbol": "username",
+          "excerpt": "user = c.execute(\"SELECT * FROM users WHERE username = '{}' and password = '{}'\".format(username, password)).fetchone()",
+          "role": "source"
+        },
+        {
+          "line": 12,
+          "symbol": "c.execute",
+          "excerpt": "user = c.execute(\"SELECT * FROM users WHERE username = '{}' and password = '{}'\".format(username, password)).fetchone()",
+          "role": "sink"
+        }
+      ],
+      "enrichment": {
+        "why_dangerous": "String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.",
+        "remediation_steps": [
+          "Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).",
+          "Use ORM query builders safely without raw SQL string interpolation.",
+          "Apply least-privilege database roles for the application connection."
+        ],
+        "insecure_example": "cursor.execute(f\"SELECT * FROM users WHERE username = '{username}'\")",
+        "secure_example": "cursor.execute(\"SELECT * FROM users WHERE username = ?\", (username,))",
+        "references": [
+          "https://owasp.org/Top10/",
+          "https://cwe.mitre.org/data/definitions/89.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_b6b5a94f4e0b",
+      "fingerprint": "735ec7873ce870a5",
+      "title": "Sql String Formatting",
+      "vuln_family": "sql-injection",
+      "severity": "high",
+      "confidence": "high",
+      "consensus_count": 3,
+      "detected_by": [
+        "semgrep",
+        "ast_python",
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.sql-string-formatting",
+        "ast.python.sql-injection",
+        "B608"
+      ],
+      "location": {
+        "rel_path": "libuser.py",
+        "start_line": 25,
+        "end_line": 25,
+        "start_col": 5,
+        "end_col": 161,
+        "snippet_masked": "23:     c = conn.cursor()\n24: \n25:     c.execute(\"INSERT INTO users (username, password, failures, mfa_enabled, mfa_secret) VALUES ('%s', '%s', '%d', '%d', '%s')\" %(username, password, 0, 0, ''))\n26: \n27:     conn.commit()"
+      },
+      "cwe_id": "CWE-89",
+      "cwe_name": "Improper Neutralization of Special Elements in an SQL Command (SQLi)",
+      "owasp_category": "A05:2025 - Injection",
+      "owasp_2021_alias": "A03:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 9.4,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L",
+      "cvss_justification": "CVSS v3.1: Unparameterized SQL allows unauthorized database extraction and modification.",
+      "description": "Dynamically formatted SQL passed to database execute(). Use parameterized placeholders.",
+      "taint_trace": [
+        {
+          "line": 25,
+          "symbol": "password",
+          "excerpt": "c.execute(\"INSERT INTO users (username, password, failures, mfa_enabled, mfa_secret) VALUES ('%s', '%s', '%d', '%d', '%s')\" %(username, password, 0, 0, ''))",
+          "role": "source"
+        },
+        {
+          "line": 25,
+          "symbol": "username",
+          "excerpt": "c.execute(\"INSERT INTO users (username, password, failures, mfa_enabled, mfa_secret) VALUES ('%s', '%s', '%d', '%d', '%s')\" %(username, password, 0, 0, ''))",
+          "role": "source"
+        },
+        {
+          "line": 25,
+          "symbol": "c.execute",
+          "excerpt": "c.execute(\"INSERT INTO users (username, password, failures, mfa_enabled, mfa_secret) VALUES ('%s', '%s', '%d', '%d', '%s')\" %(username, password, 0, 0, ''))",
+          "role": "sink"
+        }
+      ],
+      "enrichment": {
+        "why_dangerous": "String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.",
+        "remediation_steps": [
+          "Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).",
+          "Use ORM query builders safely without raw SQL string interpolation.",
+          "Apply least-privilege database roles for the application connection."
+        ],
+        "insecure_example": "cursor.execute(f\"SELECT * FROM users WHERE username = '{username}'\")",
+        "secure_example": "cursor.execute(\"SELECT * FROM users WHERE username = ?\", (username,))",
+        "references": [
+          "https://owasp.org/Top10/",
+          "https://cwe.mitre.org/data/definitions/89.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_03ad3d261f2c",
+      "fingerprint": "735ec7873ce870a5",
+      "title": "Sql String Formatting",
+      "vuln_family": "sql-injection",
+      "severity": "high",
+      "confidence": "high",
+      "consensus_count": 3,
+      "detected_by": [
+        "semgrep",
+        "ast_python",
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.sql-string-formatting",
+        "ast.python.sql-injection",
+        "B608"
+      ],
+      "location": {
+        "rel_path": "libuser.py",
+        "start_line": 53,
+        "end_line": 53,
+        "start_col": 5,
+        "end_col": 99,
+        "snippet_masked": "51:     c = conn.cursor()\n52: \n53:     c.execute(\"UPDATE users SET password = '{}' WHERE username = '{}'\".format(password, username))\n54:     conn.commit()\n55: "
+      },
+      "cwe_id": "CWE-89",
+      "cwe_name": "Improper Neutralization of Special Elements in an SQL Command (SQLi)",
+      "owasp_category": "A05:2025 - Injection",
+      "owasp_2021_alias": "A03:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 9.4,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L",
+      "cvss_justification": "CVSS v3.1: Unparameterized SQL allows unauthorized database extraction and modification.",
+      "description": "Dynamically formatted SQL passed to database execute(). Use parameterized placeholders.",
+      "taint_trace": [
+        {
+          "line": 53,
+          "symbol": "password",
+          "excerpt": "c.execute(\"UPDATE users SET password = '{}' WHERE username = '{}'\".format(password, username))",
+          "role": "source"
+        },
+        {
+          "line": 53,
+          "symbol": "username",
+          "excerpt": "c.execute(\"UPDATE users SET password = '{}' WHERE username = '{}'\".format(password, username))",
+          "role": "source"
+        },
+        {
+          "line": 53,
+          "symbol": "c.execute",
+          "excerpt": "c.execute(\"UPDATE users SET password = '{}' WHERE username = '{}'\".format(password, username))",
+          "role": "sink"
+        }
+      ],
+      "enrichment": {
+        "why_dangerous": "String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.",
+        "remediation_steps": [
+          "Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).",
+          "Use ORM query builders safely without raw SQL string interpolation.",
+          "Apply least-privilege database roles for the application connection."
+        ],
+        "insecure_example": "cursor.execute(f\"SELECT * FROM users WHERE username = '{username}'\")",
+        "secure_example": "cursor.execute(\"SELECT * FROM users WHERE username = ?\", (username,))",
+        "references": [
+          "https://owasp.org/Top10/",
+          "https://cwe.mitre.org/data/definitions/89.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_240bad583892",
+      "fingerprint": "ccba2730b30c9881",
+      "title": "Flask Debug True",
+      "vuln_family": "debug-enabled",
+      "severity": "high",
+      "confidence": "high",
+      "consensus_count": 3,
+      "detected_by": [
+        "bandit",
+        "ast_python",
+        "semgrep"
+      ],
+      "source_rule_ids": [
+        "B201",
+        "ast.python.flask-debug-or-host",
+        "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.flask-debug-true"
+      ],
+      "location": {
+        "rel_path": "vulpy-ssl.py",
+        "start_line": 29,
+        "end_line": 29,
+        "start_col": 0,
+        "end_col": 86,
+        "snippet_masked": "27:     g.session = libsession.load(request)\n28: \n29: app.run(debug=True, host='127.0.1.1', ssl_context=('/tmp/acme.cert', '/tmp/acme.key'))"
+      },
+      "cwe_id": "CWE-489",
+      "cwe_name": "Active Debug Code",
+      "owasp_category": "A02:2025 - Security Misconfiguration",
+      "owasp_2021_alias": "A05:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 9.4,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L",
+      "cvss_justification": "CVSS v3.1: Active interactive debuggers expose internal state and potential remote execution.",
+      "description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "Production web frameworks running with debug=True expose detailed stack traces, environment secrets, and interactive debugging consoles capable of remote code execution.",
+        "remediation_steps": [
+          "Disable debug=True in production and control development mode via explicit env flags defaulting to False.",
+          "Bind development servers to 127.0.0.1 rather than 0.0.0.0."
+        ],
+        "insecure_example": "app.run(host=\"0.0.0.0\", debug=True)",
+        "secure_example": "app.run(host=\"127.0.0.1\", debug=os.getenv(\"FLASK_DEBUG\") == \"1\")",
+        "references": [
+          "https://cwe.mitre.org/data/definitions/489.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_d632c8232030",
+      "fingerprint": "0570781be8a7b10a",
+      "title": "Flask Debug True",
+      "vuln_family": "debug-enabled",
+      "severity": "high",
+      "confidence": "high",
+      "consensus_count": 3,
+      "detected_by": [
+        "bandit",
+        "ast_python",
+        "semgrep"
+      ],
+      "source_rule_ids": [
+        "B201",
+        "ast.python.flask-debug-or-host",
+        "D.CodeAlpha_SecureCodeAudit.rules.scaudit.python.flask-debug-true"
+      ],
+      "location": {
+        "rel_path": "vulpy.py",
+        "start_line": 55,
+        "end_line": 55,
+        "start_col": 0,
+        "end_col": 71,
+        "snippet_masked": "53: \n54: \n55: app.run(debug=True, host='127.0.1.1', port=5000, extra_files='csp.txt')"
+      },
+      "cwe_id": "CWE-489",
+      "cwe_name": "Active Debug Code",
+      "owasp_category": "A02:2025 - Security Misconfiguration",
+      "owasp_2021_alias": "A05:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 9.4,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L",
+      "cvss_justification": "CVSS v3.1: Active interactive debuggers expose internal state and potential remote execution.",
+      "description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "Production web frameworks running with debug=True expose detailed stack traces, environment secrets, and interactive debugging consoles capable of remote code execution.",
+        "remediation_steps": [
+          "Disable debug=True in production and control development mode via explicit env flags defaulting to False.",
+          "Bind development servers to 127.0.0.1 rather than 0.0.0.0."
+        ],
+        "insecure_example": "app.run(host=\"0.0.0.0\", debug=True)",
+        "secure_example": "app.run(host=\"127.0.0.1\", debug=os.getenv(\"FLASK_DEBUG\") == \"1\")",
+        "references": [
+          "https://cwe.mitre.org/data/definitions/489.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_245dc7419af9",
+      "fingerprint": "57ce727e542788fe",
+      "title": "Hardcoded secret (Secret Keyword)",
+      "vuln_family": "hardcoded-secret",
+      "severity": "high",
+      "confidence": "high",
+      "consensus_count": 2,
+      "detected_by": [
+        "secrets",
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "detect-secrets.secret-keyword",
+        "B105"
+      ],
+      "location": {
+        "rel_path": "vulpy-ssl.py",
+        "start_line": 13,
+        "end_line": 13,
+        "start_col": null,
+        "end_col": null,
+        "snippet_masked": "11: \n12: app = Flask('vulpy')\n13: app.config['SECRET_KEY'] = '[REDACTED]'\n14: \n15: app.register_blueprint(mod_hello, url_prefix='/hello')"
+      },
+      "cwe_id": "CWE-798",
+      "cwe_name": "Use of Hard-coded Credentials",
+      "owasp_category": "A07:2025 - Authentication Failures",
+      "owasp_2021_alias": "A07:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 9.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "cvss_justification": "CVSS v3.1: Embedded credentials grant direct unauthorized access to protected services/data.",
+      "description": "detect-secrets flagged a potential Secret Keyword (value masked).",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "Credentials, private keys, or API tokens committed to source code can be extracted from repositories, build artifacts, and logs to hijack external services.",
+        "remediation_steps": [
+          "Revoke and rotate the exposed credential immediately.",
+          "Load secrets exclusively from environment variables or a dedicated secrets manager.",
+          "Add pre-commit secret scanning hooks to block future commits."
+        ],
+        "insecure_example": "STRIPE_KEY = \"sk_live_hardcoded_secret_value\"",
+        "secure_example": "STRIPE_KEY = os.environ[\"STRIPE_KEY\"]",
+        "references": [
+          "https://cwe.mitre.org/data/definitions/798.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_f12529072e31",
+      "fingerprint": "ecf7bf10602ff036",
+      "title": "Hardcoded secret (Secret Keyword)",
+      "vuln_family": "hardcoded-secret",
+      "severity": "high",
+      "confidence": "high",
+      "consensus_count": 2,
+      "detected_by": [
+        "secrets",
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "detect-secrets.secret-keyword",
+        "B105"
+      ],
+      "location": {
+        "rel_path": "vulpy.py",
+        "start_line": 16,
+        "end_line": 16,
+        "start_col": null,
+        "end_col": null,
+        "snippet_masked": "14: \n15: app = Flask('vulpy')\n16: app.config['SECRET_KEY'] = '[REDACTED]'\n17: \n18: app.register_blueprint(mod_hello, url_prefix='/hello')"
+      },
+      "cwe_id": "CWE-798",
+      "cwe_name": "Use of Hard-coded Credentials",
+      "owasp_category": "A07:2025 - Authentication Failures",
+      "owasp_2021_alias": "A07:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 9.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "cvss_justification": "CVSS v3.1: Embedded credentials grant direct unauthorized access to protected services/data.",
+      "description": "detect-secrets flagged a potential Secret Keyword (value masked).",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "Credentials, private keys, or API tokens committed to source code can be extracted from repositories, build artifacts, and logs to hijack external services.",
+        "remediation_steps": [
+          "Revoke and rotate the exposed credential immediately.",
+          "Load secrets exclusively from environment variables or a dedicated secrets manager.",
+          "Add pre-commit secret scanning hooks to block future commits."
+        ],
+        "insecure_example": "STRIPE_KEY = \"sk_live_hardcoded_secret_value\"",
+        "secure_example": "STRIPE_KEY = os.environ[\"STRIPE_KEY\"]",
+        "references": [
+          "https://cwe.mitre.org/data/definitions/798.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_a37cbfabc71f",
+      "fingerprint": "f62aeae1950b8f0f",
+      "title": "Request Without Timeout",
+      "vuln_family": "python-security",
+      "severity": "medium",
+      "confidence": "low",
+      "consensus_count": 1,
+      "detected_by": [
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "B113"
+      ],
+      "location": {
+        "rel_path": "api_list.py",
+        "start_line": 10,
+        "end_line": 10,
+        "start_col": 8,
+        "end_col": 74,
+        "snippet_masked": "8: def cmd_api_client(username):\n9: \n10:     r = requests.get('http://127.0.1.1:5000/api/post/{}'.format(username))\n11:     if r.status_code != 200:\n12:         click.echo('Some error ocurred. Status Code: {}'.format(r.status_code))"
+      },
+      "cwe_id": "CWE-400",
+      "cwe_name": "",
+      "owasp_category": "A06:2025 - Insecure Design",
+      "owasp_2021_alias": "A04:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 4.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "cvss_justification": "CVSS v3.1 baseline estimate derived from medium severity class.",
+      "description": "Call to requests without timeout",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.",
+        "remediation_steps": [
+          "Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively."
+        ],
+        "insecure_example": "# Unvalidated or unsafe pattern flagged by SAST",
+        "secure_example": "# Validated input, explicit error handling, and least privilege",
+        "references": [
+          "https://owasp.org/Top10/"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_ae9de647050c",
+      "fingerprint": "0c504af80062ac70",
+      "title": "Hardcoded Tmp Directory",
+      "vuln_family": "insecure-temp-file",
+      "severity": "medium",
+      "confidence": "medium",
+      "consensus_count": 1,
+      "detected_by": [
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "B108"
+      ],
+      "location": {
+        "rel_path": "api_post.py",
+        "start_line": 6,
+        "end_line": 6,
+        "start_col": 20,
+        "end_col": 42,
+        "snippet_masked": "4: import requests\n5: \n6: api_key_file = Path('/tmp/supersecret.txt')\n7: \n8: @click.command()"
+      },
+      "cwe_id": "CWE-377",
+      "cwe_name": "Insecure Temporary File",
+      "owasp_category": "A06:2025 - Insecure Design",
+      "owasp_2021_alias": "A04:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 3.6,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "cvss_justification": "CVSS v3.1: Predictable temporary paths permit local TOCTOU symlink race attacks.",
+      "description": "Probable insecure usage of temp file/directory.",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "tempfile.mktemp() creates a race window between filename generation and opening, enabling local symlink/TOCTOU file overwrite attacks.",
+        "remediation_steps": [
+          "Replace tempfile.mktemp() with tempfile.NamedTemporaryFile() or tempfile.TemporaryDirectory()."
+        ],
+        "insecure_example": "path = tempfile.mktemp()\nopen(path, \"w\").write(data)",
+        "secure_example": "with tempfile.NamedTemporaryFile(\"w\", delete=False) as tmp:\n    tmp.write(data)",
+        "references": [
+          "https://cwe.mitre.org/data/definitions/377.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_70dc6c144b90",
+      "fingerprint": "bc38b75d59826a66",
+      "title": "Request Without Timeout",
+      "vuln_family": "python-security",
+      "severity": "medium",
+      "confidence": "low",
+      "consensus_count": 1,
+      "detected_by": [
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "B113"
+      ],
+      "location": {
+        "rel_path": "api_post.py",
+        "start_line": 16,
+        "end_line": 16,
+        "start_col": 12,
+        "end_col": 107,
+        "snippet_masked": "14:         password = click.prompt('Password', hide_input=True)\n15: \n16:         r = requests.post('http://127.0.1.1:5000/api/key', json={'username':username, 'password':password})\n17: \n18:         if r.status_code != 200:"
+      },
+      "cwe_id": "CWE-400",
+      "cwe_name": "",
+      "owasp_category": "A06:2025 - Insecure Design",
+      "owasp_2021_alias": "A04:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 4.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "cvss_justification": "CVSS v3.1 baseline estimate derived from medium severity class.",
+      "description": "Call to requests without timeout",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.",
+        "remediation_steps": [
+          "Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively."
+        ],
+        "insecure_example": "# Unvalidated or unsafe pattern flagged by SAST",
+        "secure_example": "# Validated input, explicit error handling, and least privilege",
+        "references": [
+          "https://owasp.org/Top10/"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_24e650f6324b",
+      "fingerprint": "7a6b141305df7e93",
+      "title": "Request Without Timeout",
+      "vuln_family": "python-security",
+      "severity": "medium",
+      "confidence": "low",
+      "consensus_count": 1,
+      "detected_by": [
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "B113"
+      ],
+      "location": {
+        "rel_path": "api_post.py",
+        "start_line": 30,
+        "end_line": 30,
+        "start_col": 8,
+        "end_col": 109,
+        "snippet_masked": "28: \n29:     api_key = api_key_file.open().read()\n30:     r = requests.post('http://127.0.1.1:5000/api/post', json={'text':message}, headers={'X-APIKEY': api_key})\n31:     print(r.text)\n32: "
+      },
+      "cwe_id": "CWE-400",
+      "cwe_name": "",
+      "owasp_category": "A06:2025 - Insecure Design",
+      "owasp_2021_alias": "A04:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 4.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "cvss_justification": "CVSS v3.1 baseline estimate derived from medium severity class.",
+      "description": "Call to requests without timeout",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.",
+        "remediation_steps": [
+          "Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively."
+        ],
+        "insecure_example": "# Unvalidated or unsafe pattern flagged by SAST",
+        "secure_example": "# Validated input, explicit error handling, and least privilege",
+        "references": [
+          "https://owasp.org/Top10/"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_fe68959e9f60",
+      "fingerprint": "4bb2f2fbeda9ad80",
+      "title": "Hardcoded Tmp Directory",
+      "vuln_family": "insecure-temp-file",
+      "severity": "medium",
+      "confidence": "medium",
+      "consensus_count": 1,
+      "detected_by": [
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "B108"
+      ],
+      "location": {
+        "rel_path": "libapi.py",
+        "start_line": 16,
+        "end_line": 16,
+        "start_col": 18,
+        "end_col": 25,
+        "snippet_masked": "14:     key = hashlib.sha256(str(random.getrandbits(2048)).encode()).hexdigest()\n15: \n16:     for f in Path('/tmp/').glob('vulpy.apikey.' + username + '.*'):\n17:         print('removing', f)\n18:         f.unlink()"
+      },
+      "cwe_id": "CWE-377",
+      "cwe_name": "Insecure Temporary File",
+      "owasp_category": "A06:2025 - Insecure Design",
+      "owasp_2021_alias": "A04:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 3.6,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "cvss_justification": "CVSS v3.1: Predictable temporary paths permit local TOCTOU symlink race attacks.",
+      "description": "Probable insecure usage of temp file/directory.",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "tempfile.mktemp() creates a race window between filename generation and opening, enabling local symlink/TOCTOU file overwrite attacks.",
+        "remediation_steps": [
+          "Replace tempfile.mktemp() with tempfile.NamedTemporaryFile() or tempfile.TemporaryDirectory()."
+        ],
+        "insecure_example": "path = tempfile.mktemp()\nopen(path, \"w\").write(data)",
+        "secure_example": "with tempfile.NamedTemporaryFile(\"w\", delete=False) as tmp:\n    tmp.write(data)",
+        "references": [
+          "https://cwe.mitre.org/data/definitions/377.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_f1475a610f77",
+      "fingerprint": "7d2f13ee55173f22",
+      "title": "Hardcoded Tmp Directory",
+      "vuln_family": "insecure-temp-file",
+      "severity": "medium",
+      "confidence": "medium",
+      "consensus_count": 1,
+      "detected_by": [
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "B108"
+      ],
+      "location": {
+        "rel_path": "libapi.py",
+        "start_line": 20,
+        "end_line": 20,
+        "start_col": 14,
+        "end_col": 39,
+        "snippet_masked": "18:         f.unlink()\n19: \n20:     keyfile = '/tmp/vulpy.apikey.{}.{}'.format(username, key)\n21: \n22:     Path(keyfile).touch()"
+      },
+      "cwe_id": "CWE-377",
+      "cwe_name": "Insecure Temporary File",
+      "owasp_category": "A06:2025 - Insecure Design",
+      "owasp_2021_alias": "A04:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 3.6,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "cvss_justification": "CVSS v3.1: Predictable temporary paths permit local TOCTOU symlink race attacks.",
+      "description": "Probable insecure usage of temp file/directory.",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "tempfile.mktemp() creates a race window between filename generation and opening, enabling local symlink/TOCTOU file overwrite attacks.",
+        "remediation_steps": [
+          "Replace tempfile.mktemp() with tempfile.NamedTemporaryFile() or tempfile.TemporaryDirectory()."
+        ],
+        "insecure_example": "path = tempfile.mktemp()\nopen(path, \"w\").write(data)",
+        "secure_example": "with tempfile.NamedTemporaryFile(\"w\", delete=False) as tmp:\n    tmp.write(data)",
+        "references": [
+          "https://cwe.mitre.org/data/definitions/377.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_f9afae85dc9c",
+      "fingerprint": "e6314e2e6094590f",
+      "title": "Hardcoded Tmp Directory",
+      "vuln_family": "insecure-temp-file",
+      "severity": "medium",
+      "confidence": "medium",
+      "consensus_count": 1,
+      "detected_by": [
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "B108"
+      ],
+      "location": {
+        "rel_path": "libapi.py",
+        "start_line": 33,
+        "end_line": 33,
+        "start_col": 18,
+        "end_col": 25,
+        "snippet_masked": "31:     key = request.headers['X-APIKEY']\n32: \n33:     for f in Path('/tmp/').glob('vulpy.apikey.*.' + key):\n34:         return f.name.split('.')[2]\n35: "
+      },
+      "cwe_id": "CWE-377",
+      "cwe_name": "Insecure Temporary File",
+      "owasp_category": "A06:2025 - Insecure Design",
+      "owasp_2021_alias": "A04:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 3.6,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "cvss_justification": "CVSS v3.1: Predictable temporary paths permit local TOCTOU symlink race attacks.",
+      "description": "Probable insecure usage of temp file/directory.",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "tempfile.mktemp() creates a race window between filename generation and opening, enabling local symlink/TOCTOU file overwrite attacks.",
+        "remediation_steps": [
+          "Replace tempfile.mktemp() with tempfile.NamedTemporaryFile() or tempfile.TemporaryDirectory()."
+        ],
+        "insecure_example": "path = tempfile.mktemp()\nopen(path, \"w\").write(data)",
+        "secure_example": "with tempfile.NamedTemporaryFile(\"w\", delete=False) as tmp:\n    tmp.write(data)",
+        "references": [
+          "https://cwe.mitre.org/data/definitions/377.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_3a8d81a0bd9d",
+      "fingerprint": "4932f69d2a09eb36",
+      "title": "Hardcoded Tmp Directory",
+      "vuln_family": "insecure-temp-file",
+      "severity": "medium",
+      "confidence": "medium",
+      "consensus_count": 1,
+      "detected_by": [
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "B108"
+      ],
+      "location": {
+        "rel_path": "vulpy-ssl.py",
+        "start_line": 29,
+        "end_line": 29,
+        "start_col": 51,
+        "end_col": 67,
+        "snippet_masked": "27:     g.session = libsession.load(request)\n28: \n29: app.run(debug=True, host='127.0.1.1', ssl_context=('/tmp/acme.cert', '/tmp/acme.key'))"
+      },
+      "cwe_id": "CWE-377",
+      "cwe_name": "Insecure Temporary File",
+      "owasp_category": "A06:2025 - Insecure Design",
+      "owasp_2021_alias": "A04:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 3.6,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "cvss_justification": "CVSS v3.1: Predictable temporary paths permit local TOCTOU symlink race attacks.",
+      "description": "Probable insecure usage of temp file/directory.",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "tempfile.mktemp() creates a race window between filename generation and opening, enabling local symlink/TOCTOU file overwrite attacks.",
+        "remediation_steps": [
+          "Replace tempfile.mktemp() with tempfile.NamedTemporaryFile() or tempfile.TemporaryDirectory()."
+        ],
+        "insecure_example": "path = tempfile.mktemp()\nopen(path, \"w\").write(data)",
+        "secure_example": "with tempfile.NamedTemporaryFile(\"w\", delete=False) as tmp:\n    tmp.write(data)",
+        "references": [
+          "https://cwe.mitre.org/data/definitions/377.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_9ffef8b9f575",
+      "fingerprint": "c33403307b6d018c",
+      "title": "Subprocess Without Shell Equals True",
+      "vuln_family": "command-injection",
+      "severity": "low",
+      "confidence": "high",
+      "consensus_count": 1,
+      "detected_by": [
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "B603"
+      ],
+      "location": {
+        "rel_path": "brute.py",
+        "start_line": 21,
+        "end_line": 21,
+        "start_col": 13,
+        "end_col": 85,
+        "snippet_masked": "19: \n20: for password in passwords:\n21:     result = subprocess.run([program, username, password], stdout=subprocess.DEVNULL)\n22:     if result.returncode == 0:\n23:         print(\"cracked! user: {} password: {}\".format(username, password))"
+      },
+      "cwe_id": "CWE-78",
+      "cwe_name": "Improper Neutralization of Special Elements in an OS Command (OS Command Injection)",
+      "owasp_category": "A05:2025 - Injection",
+      "owasp_2021_alias": "A03:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cvss_justification": "CVSS v3.1: Network-reachable OS shell sink with no authentication enables full host compromise.",
+      "description": "subprocess call - check for execution of untrusted input.",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.",
+        "remediation_steps": [
+          "Pass commands as an explicit argument list to subprocess.run(..., shell=False).",
+          "Validate and allowlist any user-controlled arguments (filenames, flags) strictly.",
+          "Avoid os.system(), os.popen(), and child_process.exec() entirely."
+        ],
+        "insecure_example": "subprocess.run(f\"ping -c 1 {host}\", shell=True)",
+        "secure_example": "subprocess.run([\"ping\", \"-c\", \"1\", validated_host], shell=False, check=True)",
+        "references": [
+          "https://cwe.mitre.org/data/definitions/78.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_94d5a5cc7cfd",
+      "fingerprint": "af3d4095ea156f13",
+      "title": "Blacklist",
+      "vuln_family": "weak-randomness",
+      "severity": "low",
+      "confidence": "high",
+      "consensus_count": 1,
+      "detected_by": [
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "B311"
+      ],
+      "location": {
+        "rel_path": "libapi.py",
+        "start_line": 14,
+        "end_line": 14,
+        "start_col": 29,
+        "end_col": 53,
+        "snippet_masked": "12:             return None\n13: \n14:     key = hashlib.sha256(str(random.getrandbits(2048)).encode()).hexdigest()\n15: \n16:     for f in Path('/tmp/').glob('vulpy.apikey.' + username + '.*'):"
+      },
+      "cwe_id": "CWE-330",
+      "cwe_name": "Use of Insufficiently Random Values",
+      "owasp_category": "A04:2025 - Cryptographic Failures",
+      "owasp_2021_alias": "A02:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 4.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "cvss_justification": "CVSS v3.1: Predictable PRNG output weakens security tokens or session identifiers.",
+      "description": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "Python's standard `random` module uses Mersenne Twister, whose state can be reconstructed from observed outputs to predict reset tokens or session IDs.",
+        "remediation_steps": [
+          "Replace random.* with the stdlib `secrets` module (secrets.token_urlsafe, secrets.randbelow) for tokens, keys, and OTPs."
+        ],
+        "insecure_example": "token = \"\".join(random.choices(string.ascii_letters, k=24))",
+        "secure_example": "token = secrets.token_urlsafe(24)",
+        "references": [
+          "https://cwe.mitre.org/data/definitions/330.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_367a3c229ae9",
+      "fingerprint": "dc78ee5a020a19f9",
+      "title": "Try Except Pass",
+      "vuln_family": "except-pass",
+      "severity": "low",
+      "confidence": "high",
+      "consensus_count": 1,
+      "detected_by": [
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "B110"
+      ],
+      "location": {
+        "rel_path": "libsession.py",
+        "start_line": 21,
+        "end_line": 22,
+        "start_col": 4,
+        "end_col": 12,
+        "snippet_masked": "19:             if decoded:\n20:                 session = json.loads(base64.b64decode(cookie))\n21:     except Exception:\n22:         pass\n23: \n24:     return session"
+      },
+      "cwe_id": "CWE-703",
+      "cwe_name": "Improper Check or Handling of Exceptional Conditions",
+      "owasp_category": "A10:2025 - Mishandling of Exceptional Conditions",
+      "owasp_2021_alias": "A04:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 2.5,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N",
+      "cvss_justification": "CVSS v3.1 baseline estimate derived from low severity class.",
+      "description": "Try, Except, Pass detected.",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.",
+        "remediation_steps": [
+          "Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively."
+        ],
+        "insecure_example": "# Unvalidated or unsafe pattern flagged by SAST",
+        "secure_example": "# Validated input, explicit error handling, and least privilege",
+        "references": [
+          "https://owasp.org/Top10/"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_1fed5793a9d1",
+      "fingerprint": "9e45444c39929898",
+      "title": "Blacklist",
+      "vuln_family": "command-injection",
+      "severity": "info",
+      "confidence": "high",
+      "consensus_count": 1,
+      "detected_by": [
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "B404"
+      ],
+      "location": {
+        "rel_path": "brute.py",
+        "start_line": 3,
+        "end_line": 3,
+        "start_col": 0,
+        "end_col": 17,
+        "snippet_masked": "1: #!/usr/bin/env python3\n2: \n3: import subprocess\n4: import sys\n5: "
+      },
+      "cwe_id": "CWE-78",
+      "cwe_name": "Improper Neutralization of Special Elements in an OS Command (OS Command Injection)",
+      "owasp_category": "A05:2025 - Injection",
+      "owasp_2021_alias": "A03:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cvss_justification": "CVSS v3.1: Network-reachable OS shell sink with no authentication enables full host compromise.",
+      "description": "Consider possible security implications associated with the subprocess module.",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.",
+        "remediation_steps": [
+          "Pass commands as an explicit argument list to subprocess.run(..., shell=False).",
+          "Validate and allowlist any user-controlled arguments (filenames, flags) strictly.",
+          "Avoid os.system(), os.popen(), and child_process.exec() entirely."
+        ],
+        "insecure_example": "subprocess.run(f\"ping -c 1 {host}\", shell=True)",
+        "secure_example": "subprocess.run([\"ping\", \"-c\", \"1\", validated_host], shell=False, check=True)",
+        "references": [
+          "https://cwe.mitre.org/data/definitions/78.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    }
+  ]
+}

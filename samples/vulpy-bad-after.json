@@ -1,0 +1,498 @@
+{
+  "scan_id": "scn_5c864e8b2126",
+  "project_name": "vulpy_remediated",
+  "target_type": "folder",
+  "target_display": "%TEMP%\\vulpy_remediated",
+  "created_at": "2026-12-02T08:27:07+00:00",
+  "duration_ms": 4893,
+  "offline_mode": false,
+  "score_breakdown": {
+    "score": 97.1,
+    "grade": "A",
+    "kloc": 0.844,
+    "active_weighted_points": 1.0,
+    "penalty": 2.92,
+    "caps_applied": [],
+    "severity_counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 1,
+      "info": 1
+    }
+  },
+  "total_files": 35,
+  "total_loc": 844,
+  "languages": {
+    "Python": 18,
+    "JavaScript": 3,
+    "HTML": 14
+  },
+  "files": [
+    {
+      "rel_path": "brute.py",
+      "language": "Python",
+      "loc": 20,
+      "size_bytes": 496,
+      "risk_score": 4.0,
+      "finding_count": 2
+    },
+    {
+      "rel_path": "api_list.py",
+      "language": "Python",
+      "loc": 13,
+      "size_bytes": 409,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "api_post.py",
+      "language": "Python",
+      "loc": 30,
+      "size_bytes": 1031,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "db.py",
+      "language": "Python",
+      "loc": 21,
+      "size_bytes": 993,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "db_init.py",
+      "language": "Python",
+      "loc": 40,
+      "size_bytes": 1679,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "libapi.py",
+      "language": "Python",
+      "loc": 34,
+      "size_bytes": 1283,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "libmfa.py",
+      "language": "Python",
+      "loc": 64,
+      "size_bytes": 2446,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "libposts.py",
+      "language": "Python",
+      "loc": 19,
+      "size_bytes": 818,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "libsession.py",
+      "language": "Python",
+      "loc": 33,
+      "size_bytes": 1425,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "libuser.py",
+      "language": "Python",
+      "loc": 49,
+      "size_bytes": 2175,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "mod_api.py",
+      "language": "Python",
+      "loc": 50,
+      "size_bytes": 1782,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "mod_csp.py",
+      "language": "Python",
+      "loc": 5,
+      "size_bytes": 217,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "mod_hello.py",
+      "language": "Python",
+      "loc": 5,
+      "size_bytes": 200,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "mod_mfa.py",
+      "language": "Python",
+      "loc": 43,
+      "size_bytes": 1752,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "mod_posts.py",
+      "language": "Python",
+      "loc": 23,
+      "size_bytes": 896,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "mod_user.py",
+      "language": "Python",
+      "loc": 58,
+      "size_bytes": 2813,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "payloads/cookie.js",
+      "language": "JavaScript",
+      "loc": 1,
+      "size_bytes": 70,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "payloads/hello.html",
+      "language": "HTML",
+      "loc": 7,
+      "size_bytes": 176,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "payloads/keylogger.js",
+      "language": "JavaScript",
+      "loc": 13,
+      "size_bytes": 359,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "payloads/payload.js",
+      "language": "JavaScript",
+      "loc": 1,
+      "size_bytes": 12,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/csp.html",
+      "language": "HTML",
+      "loc": 40,
+      "size_bytes": 1458,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/footer.html",
+      "language": "HTML",
+      "loc": 4,
+      "size_bytes": 119,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/head.html",
+      "language": "HTML",
+      "loc": 25,
+      "size_bytes": 835,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/messages.html",
+      "language": "HTML",
+      "loc": 11,
+      "size_bytes": 448,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/mfa.disable.html",
+      "language": "HTML",
+      "loc": 6,
+      "size_bytes": 290,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/mfa.enable.html",
+      "language": "HTML",
+      "loc": 14,
+      "size_bytes": 619,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/navbar.html",
+      "language": "HTML",
+      "loc": 16,
+      "size_bytes": 775,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/posts.view.html",
+      "language": "HTML",
+      "loc": 36,
+      "size_bytes": 1267,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/user.chpasswd.html",
+      "language": "HTML",
+      "loc": 16,
+      "size_bytes": 744,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/user.create.html",
+      "language": "HTML",
+      "loc": 22,
+      "size_bytes": 970,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/user.login.html",
+      "language": "HTML",
+      "loc": 19,
+      "size_bytes": 814,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/user.login.mfa.html",
+      "language": "HTML",
+      "loc": 21,
+      "size_bytes": 965,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "templates/welcome.html",
+      "language": "HTML",
+      "loc": 20,
+      "size_bytes": 736,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "vulpy-ssl.py",
+      "language": "Python",
+      "loc": 25,
+      "size_bytes": 933,
+      "risk_score": 0.0,
+      "finding_count": 0
+    },
+    {
+      "rel_path": "vulpy.py",
+      "language": "Python",
+      "loc": 40,
+      "size_bytes": 1451,
+      "risk_score": 0.0,
+      "finding_count": 0
+    }
+  ],
+  "skipped_files": [
+    {
+      "rel_path": "__pycache__",
+      "reason": "ignored_vendor_dir",
+      "detail": "Excluded standard directory '__pycache__'."
+    },
+    {
+      "rel_path": ".gitignore",
+      "reason": "unsupported_extension",
+      "detail": "Extension '(none)' is unsupported."
+    },
+    {
+      "rel_path": "csp.txt",
+      "reason": "unsupported_extension",
+      "detail": "Extension '.txt' is unsupported."
+    },
+    {
+      "rel_path": "static/background.png",
+      "reason": "binary_file",
+      "detail": "Binary asset skipped."
+    },
+    {
+      "rel_path": "static/background.xcf",
+      "reason": "binary_file",
+      "detail": "Binary asset skipped."
+    },
+    {
+      "rel_path": "static/font-awesome.min.css",
+      "reason": "minified_asset",
+      "detail": "Minified bundle skipped."
+    },
+    {
+      "rel_path": "static/w3.css",
+      "reason": "unsupported_extension",
+      "detail": "Extension '.css' is unsupported."
+    }
+  ],
+  "tool_runs": [
+    {
+      "tool_name": "bandit",
+      "status": "success",
+      "tool_version": "__main__.py 1.9.4",
+      "duration_ms": 746,
+      "finding_count": 2,
+      "error_message": ""
+    },
+    {
+      "tool_name": "semgrep",
+      "status": "success",
+      "tool_version": "semgrep 1.187.0",
+      "duration_ms": 4764,
+      "finding_count": 0,
+      "error_message": ""
+    },
+    {
+      "tool_name": "secrets",
+      "status": "success",
+      "tool_version": "detect-secrets installed + regex/entropy",
+      "duration_ms": 328,
+      "finding_count": 0,
+      "error_message": ""
+    },
+    {
+      "tool_name": "deps",
+      "status": "skipped",
+      "tool_version": "static-manifest + OSV API v1",
+      "duration_ms": 0,
+      "finding_count": 0,
+      "error_message": "No dependency manifests or lockfiles detected."
+    },
+    {
+      "tool_name": "ast_python",
+      "status": "success",
+      "tool_version": "stdlib ast (Python 3.13.13)",
+      "duration_ms": 8,
+      "finding_count": 0,
+      "error_message": ""
+    }
+  ],
+  "findings": [
+    {
+      "id": "fnd_fc1088b143ed",
+      "fingerprint": "c33403307b6d018c",
+      "title": "Subprocess Without Shell Equals True",
+      "vuln_family": "command-injection",
+      "severity": "low",
+      "confidence": "high",
+      "consensus_count": 1,
+      "detected_by": [
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "B603"
+      ],
+      "location": {
+        "rel_path": "brute.py",
+        "start_line": 21,
+        "end_line": 21,
+        "start_col": 13,
+        "end_col": 98,
+        "snippet_masked": "19: \n20: for password in passwords:\n21:     result = subprocess.run([program, username, password], stdout=subprocess.DEVNULL, shell=False)\n22:     if result.returncode == 0:\n23:         print(\"cracked! user: {} password: {}\".format(username, password))"
+      },
+      "cwe_id": "CWE-78",
+      "cwe_name": "Improper Neutralization of Special Elements in an OS Command (OS Command Injection)",
+      "owasp_category": "A05:2025 - Injection",
+      "owasp_2021_alias": "A03:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cvss_justification": "CVSS v3.1: Network-reachable OS shell sink with no authentication enables full host compromise.",
+      "description": "subprocess call - check for execution of untrusted input.",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.",
+        "remediation_steps": [
+          "Pass commands as an explicit argument list to subprocess.run(..., shell=False).",
+          "Validate and allowlist any user-controlled arguments (filenames, flags) strictly.",
+          "Avoid os.system(), os.popen(), and child_process.exec() entirely."
+        ],
+        "insecure_example": "subprocess.run(f\"ping -c 1 {host}\", shell=True)",
+        "secure_example": "subprocess.run([\"ping\", \"-c\", \"1\", validated_host], shell=False, check=True)",
+        "references": [
+          "https://cwe.mitre.org/data/definitions/78.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    },
+    {
+      "id": "fnd_3dfd949b4173",
+      "fingerprint": "455129dde800d81d",
+      "title": "Blacklist",
+      "vuln_family": "command-injection",
+      "severity": "info",
+      "confidence": "high",
+      "consensus_count": 1,
+      "detected_by": [
+        "bandit"
+      ],
+      "source_rule_ids": [
+        "B404"
+      ],
+      "location": {
+        "rel_path": "brute.py",
+        "start_line": 3,
+        "end_line": 3,
+        "start_col": 0,
+        "end_col": 17,
+        "snippet_masked": "1: ﻿#!/usr/bin/env python3\n2: \n3: import subprocess\n4: import sys\n5: "
+      },
+      "cwe_id": "CWE-78",
+      "cwe_name": "Improper Neutralization of Special Elements in an OS Command (OS Command Injection)",
+      "owasp_category": "A05:2025 - Injection",
+      "owasp_2021_alias": "A03:2021",
+      "cvss_version": "3.1",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cvss_justification": "CVSS v3.1: Network-reachable OS shell sink with no authentication enables full host compromise.",
+      "description": "Consider possible security implications associated with the subprocess module.",
+      "taint_trace": [],
+      "enrichment": {
+        "why_dangerous": "Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.",
+        "remediation_steps": [
+          "Pass commands as an explicit argument list to subprocess.run(..., shell=False).",
+          "Validate and allowlist any user-controlled arguments (filenames, flags) strictly.",
+          "Avoid os.system(), os.popen(), and child_process.exec() entirely."
+        ],
+        "insecure_example": "subprocess.run(f\"ping -c 1 {host}\", shell=True)",
+        "secure_example": "subprocess.run([\"ping\", \"-c\", \"1\", validated_host], shell=False, check=True)",
+        "references": [
+          "https://cwe.mitre.org/data/definitions/78.html"
+        ]
+      },
+      "triage_status": "open",
+      "triage_comment": "",
+      "package_name": "",
+      "package_version": "",
+      "fixed_version": "",
+      "advisory_id": ""
+    }
+  ]
+}

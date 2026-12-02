@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecureCodeAudit Report — vulpy_remediated</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; line-height: 1.5; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+  .metric { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px; }
+  .grade { font-size: 2rem; font-weight: 800; color: #38bdf8; }
+  pre { background: #020617; color: #f8fafc; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #334155; }
+  .sev-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; margin-right: 8px; }
+  .sev-critical { background: #991b1b; color: #fecaca; }
+  .sev-high { background: #9a3412; color: #fed7aa; }
+  .sev-medium { background: #854d0e; color: #fef08a; }
+  .sev-low { background: #1e40af; color: #bfdbfe; }
+  .sev-info { background: #334155; color: #cbd5e1; }
+  .badge { background: #334155; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; color: #cbd5e1; margin: 8px 0; }
+  .examples { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .muted { color: #94a3b8; font-size: 0.85rem; }
+  @media (max-width: 720px) { .examples { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <h1>SecureCodeAudit Report — vulpy_remediated</h1>
+      <p class="muted">Scan ID: scn_8777c651185b | Target: %TEMP%\vulpy_remediated | UTC: 2026-12-02T08:27:18+00:00</p>
+      <div class="summary-grid">
+        <div class="metric"><div class="muted">Security Grade</div><div class="grade">A (97.1/100)</div></div>
+        <div class="metric"><div class="muted">Critical / High</div><div><strong>0</strong> / <strong>0</strong></div></div>
+        <div class="metric"><div class="muted">Medium / Low</div><div><strong>0</strong> / <strong>1</strong></div></div>
+        <div class="metric"><div class="muted">Files / LOC</div><div>35 / 844</div></div>
+      </div>
+    </header>
+    <section class="card">
+      <h2>Analyzer Execution</h2>
+      <table>
+        <thead><tr><th>Tool</th><th>Status</th><th>Version</th><th>Findings</th><th>Duration</th><th>Notes</th></tr></thead>
+        <tbody><tr><td>bandit</td><td>success</td><td>__main__.py 1.9.4</td><td>2</td><td>793 ms</td><td>-</td></tr><tr><td>semgrep</td><td>success</td><td>semgrep 1.187.0</td><td>0</td><td>4608 ms</td><td>-</td></tr><tr><td>secrets</td><td>success</td><td>detect-secrets installed + regex/entropy</td><td>0</td><td>342 ms</td><td>-</td></tr><tr><td>deps</td><td>skipped</td><td>static-manifest + OSV API v1</td><td>0</td><td>0 ms</td><td>No dependency manifests or lockfiles detected.</td></tr><tr><td>ast_python</td><td>success</td><td>stdlib ast (Python 3.13.13)</td><td>0</td><td>4 ms</td><td>-</td></tr></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Findings (2)</h2>
+      
+            <article class="card finding sev-low">
+              <div class="finding-head">
+                <span class="sev-pill sev-low">LOW</span>
+                <strong>Subprocess Without Shell Equals True</strong>
+                <span class="muted">(fnd_5bcec188cc26)</span>
+              </div>
+              <div class="meta">
+                <span><strong>File:</strong> <code>brute.py:21</code></span>
+                <span><strong>CWE:</strong> CWE-78</span>
+                <span><strong>OWASP:</strong> A05:2025 - Injection</span>
+                <span><strong>CVSS v3.1:</strong> 9.8</span>
+                <span><strong>Consensus:</strong> 1 (<span class="badge">bandit</span>)</span>
+              </div>
+              <pre><code>19: 
+20: for password in passwords:
+21:     result = subprocess.run([program, username, password], stdout=subprocess.DEVNULL, shell=False)
+22:     if result.returncode == 0:
+23:         print(&quot;cracked! user: {} password: {}&quot;.format(username, password))</code></pre>
+              <p><strong>Why dangerous:</strong> Invoking an OS shell with untrusted input allows command chaining (;, &amp;&amp;, |, $()) leading directly to Remote Code Execution under the application service account.</p>
+              <p><strong>How to fix:</strong></p>
+              <ul><li>Pass commands as an explicit argument list to subprocess.run(..., shell=False).</li><li>Validate and allowlist any user-controlled arguments (filenames, flags) strictly.</li><li>Avoid os.system(), os.popen(), and child_process.exec() entirely.</li></ul>
+              <div class="examples">
+                <div><strong>Insecure:</strong><pre><code>subprocess.run(f&quot;ping -c 1 {host}&quot;, shell=True)</code></pre></div>
+                <div><strong>Secure:</strong><pre><code>subprocess.run([&quot;ping&quot;, &quot;-c&quot;, &quot;1&quot;, validated_host], shell=False, check=True)</code></pre></div>
+              </div>
+            </article>
+            
+            <article class="card finding sev-info">
+              <div class="finding-head">
+                <span class="sev-pill sev-info">INFO</span>
+                <strong>Blacklist</strong>
+                <span class="muted">(fnd_5e8caeb3836a)</span>
+              </div>
+              <div class="meta">
+                <span><strong>File:</strong> <code>brute.py:3</code></span>
+                <span><strong>CWE:</strong> CWE-78</span>
+                <span><strong>OWASP:</strong> A05:2025 - Injection</span>
+                <span><strong>CVSS v3.1:</strong> 9.8</span>
+                <span><strong>Consensus:</strong> 1 (<span class="badge">bandit</span>)</span>
+              </div>
+              <pre><code>1: ﻿#!/usr/bin/env python3
+2: 
+3: import subprocess
+4: import sys
+5: </code></pre>
+              <p><strong>Why dangerous:</strong> Invoking an OS shell with untrusted input allows command chaining (;, &amp;&amp;, |, $()) leading directly to Remote Code Execution under the application service account.</p>
+              <p><strong>How to fix:</strong></p>
+              <ul><li>Pass commands as an explicit argument list to subprocess.run(..., shell=False).</li><li>Validate and allowlist any user-controlled arguments (filenames, flags) strictly.</li><li>Avoid os.system(), os.popen(), and child_process.exec() entirely.</li></ul>
+              <div class="examples">
+                <div><strong>Insecure:</strong><pre><code>subprocess.run(f&quot;ping -c 1 {host}&quot;, shell=True)</code></pre></div>
+                <div><strong>Secure:</strong><pre><code>subprocess.run([&quot;ping&quot;, &quot;-c&quot;, &quot;1&quot;, validated_host], shell=False, check=True)</code></pre></div>
+              </div>
+            </article>
+            
+    </section>
+  </div>
+</body>
+</html>
