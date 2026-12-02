@@ -1,0 +1,19 @@
+{
+  "vuln_python.py": [
+    {"vuln_family": "hardcoded-secret", "cwe_id": "CWE-798"},
+    {"vuln_family": "sql-injection", "cwe_id": "CWE-89"},
+    {"vuln_family": "command-injection", "cwe_id": "CWE-78"},
+    {"vuln_family": "insecure-deserialization", "cwe_id": "CWE-502"},
+    {"vuln_family": "code-injection", "cwe_id": "CWE-94"},
+    {"vuln_family": "weak-crypto", "cwe_id": "CWE-327"},
+    {"vuln_family": "tls-verification-disabled", "cwe_id": "CWE-295"},
+    {"vuln_family": "xss", "cwe_id": "CWE-79"},
+    {"vuln_family": "debug-enabled", "cwe_id": "CWE-489"}
+  ],
+  "vuln_js.js": [
+    {"vuln_family": "hardcoded-secret", "cwe_id": "CWE-798"},
+    {"vuln_family": "xss", "cwe_id": "CWE-79"},
+    {"vuln_family": "command-injection", "cwe_id": "CWE-78"},
+    {"vuln_family": "code-injection", "cwe_id": "CWE-95"}
+  ]
+}
