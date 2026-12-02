@@ -1,0 +1,230 @@
+{
+  "sql-injection": {
+    "why_dangerous": "String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.",
+    "remediation_steps": [
+      "Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).",
+      "Use ORM query builders safely without raw SQL string interpolation.",
+      "Apply least-privilege database roles for the application connection."
+    ],
+    "insecure_example": "cursor.execute(f\"SELECT * FROM users WHERE username = '{username}'\")",
+    "secure_example": "cursor.execute(\"SELECT * FROM users WHERE username = ?\", (username,))",
+    "references": [
+      "https://owasp.org/Top10/",
+      "https://cwe.mitre.org/data/definitions/89.html"
+    ]
+  },
+  "command-injection": {
+    "why_dangerous": "Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.",
+    "remediation_steps": [
+      "Pass commands as an explicit argument list to subprocess.run(..., shell=False).",
+      "Validate and allowlist any user-controlled arguments (filenames, flags) strictly.",
+      "Avoid os.system(), os.popen(), and child_process.exec() entirely."
+    ],
+    "insecure_example": "subprocess.run(f\"ping -c 1 {host}\", shell=True)",
+    "secure_example": "subprocess.run([\"ping\", \"-c\", \"1\", validated_host], shell=False, check=True)",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/78.html"
+    ]
+  },
+  "code-injection": {
+    "why_dangerous": "eval(), exec(), or dynamic Function() compiles and runs arbitrary code strings in-process, allowing full application takeover.",
+    "remediation_steps": [
+      "Use ast.literal_eval() or json.loads() for parsing data structures.",
+      "Replace dynamic dispatch with explicit allowlisted function/handler dictionaries."
+    ],
+    "insecure_example": "data = eval(request.form['payload'])",
+    "secure_example": "data = json.loads(request.form['payload'])",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/94.html"
+    ]
+  },
+  "insecure-deserialization": {
+    "why_dangerous": "Deserializing untrusted streams with pickle, marshal, or yaml.load() invokes arbitrary object constructors (__reduce__) leading to immediate code execution.",
+    "remediation_steps": [
+      "Use yaml.safe_load() instead of yaml.load().",
+      "Replace pickle/Marshal with safe data-only formats such as JSON.",
+      "If integrity-checked tokens are needed, sign payloads with HMAC or asymmetric JWS."
+    ],
+    "insecure_example": "config = yaml.load(raw_yaml)\nobj = pickle.loads(cookie_bytes)",
+    "secure_example": "config = yaml.safe_load(raw_yaml)\nobj = json.loads(cookie_text)",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/502.html"
+    ]
+  },
+  "xss": {
+    "why_dangerous": "Unescaped user input rendered into HTML templates or DOM sinks (innerHTML, mark_safe, render_template_string) executes attacker JavaScript in victim browsers.",
+    "remediation_steps": [
+      "Rely on auto-escaping template engines (Jinja2 render_template with context variables).",
+      "Avoid mark_safe(), Markup(), and element.innerHTML with untrusted values; use textContent.",
+      "Enforce a strict Content-Security-Policy (CSP) header."
+    ],
+    "insecure_example": "return render_template_string(f\"<h1>Hello {name}</h1>\")",
+    "secure_example": "return render_template(\"hello.html\", name=name)",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/79.html"
+    ]
+  },
+  "path-traversal": {
+    "why_dangerous": "Concatenating user-supplied filenames into open() or file APIs lets attackers supply '../' sequences or absolute paths to read/overwrite sensitive host files.",
+    "remediation_steps": [
+      "Canonicalize both the base directory and target path with Path.resolve().",
+      "Verify target.is_relative_to(base_dir) before opening.",
+      "Reject null bytes, drive prefixes, and symlinks."
+    ],
+    "insecure_example": "return open(os.path.join(UPLOAD_DIR, filename)).read()",
+    "secure_example": "target = (BASE / Path(filename).name).resolve()\nif not target.is_relative_to(BASE.resolve()): raise ValueError('Invalid path')",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/22.html"
+    ]
+  },
+  "hardcoded-secret": {
+    "why_dangerous": "Credentials, private keys, or API tokens committed to source code can be extracted from repositories, build artifacts, and logs to hijack external services.",
+    "remediation_steps": [
+      "Revoke and rotate the exposed credential immediately.",
+      "Load secrets exclusively from environment variables or a dedicated secrets manager.",
+      "Add pre-commit secret scanning hooks to block future commits."
+    ],
+    "insecure_example": "STRIPE_KEY = \"sk_live_hardcoded_secret_value\"",
+    "secure_example": "STRIPE_KEY = os.environ[\"STRIPE_KEY\"]",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/798.html"
+    ]
+  },
+  "weak-crypto": {
+    "why_dangerous": "Broken algorithms like MD5 and SHA-1 suffer collision attacks and run too fast for password hashing, enabling offline brute-force recovery.",
+    "remediation_steps": [
+      "Use Argon2id or bcrypt for password storage.",
+      "Use SHA-256 or SHA-3 for integrity digests; pass usedforsecurity=False for non-security cache keys."
+    ],
+    "insecure_example": "pw_hash = hashlib.md5(password.encode()).hexdigest()",
+    "secure_example": "pw_hash = hashlib.scrypt(password.encode(), salt=salt, n=16384, r=8, p=1).hex()",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/328.html"
+    ]
+  },
+  "tls-verification-disabled": {
+    "why_dangerous": "Disabling TLS certificate verification (verify=False or InsecureSkipVerify: true) accepts forged certificates, exposing sensitive data to Man-in-the-Middle attacks.",
+    "remediation_steps": [
+      "Remove verify=False so default system CA verification remains enabled.",
+      "For private CAs, pass the specific CA bundle path via verify='/path/to/ca.pem'."
+    ],
+    "insecure_example": "requests.get(\"https://api.internal/data\", verify=False)",
+    "secure_example": "requests.get(\"https://api.internal/data\", verify=True, timeout=10)",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/295.html"
+    ]
+  },
+  "debug-enabled": {
+    "why_dangerous": "Production web frameworks running with debug=True expose detailed stack traces, environment secrets, and interactive debugging consoles capable of remote code execution.",
+    "remediation_steps": [
+      "Disable debug=True in production and control development mode via explicit env flags defaulting to False.",
+      "Bind development servers to 127.0.0.1 rather than 0.0.0.0."
+    ],
+    "insecure_example": "app.run(host=\"0.0.0.0\", debug=True)",
+    "secure_example": "app.run(host=\"127.0.0.1\", debug=os.getenv(\"FLASK_DEBUG\") == \"1\")",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/489.html"
+    ]
+  },
+  "weak-randomness": {
+    "why_dangerous": "Python's standard `random` module uses Mersenne Twister, whose state can be reconstructed from observed outputs to predict reset tokens or session IDs.",
+    "remediation_steps": [
+      "Replace random.* with the stdlib `secrets` module (secrets.token_urlsafe, secrets.randbelow) for tokens, keys, and OTPs."
+    ],
+    "insecure_example": "token = \"\".join(random.choices(string.ascii_letters, k=24))",
+    "secure_example": "token = secrets.token_urlsafe(24)",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/330.html"
+    ]
+  },
+  "insecure-temp-file": {
+    "why_dangerous": "tempfile.mktemp() creates a race window between filename generation and opening, enabling local symlink/TOCTOU file overwrite attacks.",
+    "remediation_steps": [
+      "Replace tempfile.mktemp() with tempfile.NamedTemporaryFile() or tempfile.TemporaryDirectory()."
+    ],
+    "insecure_example": "path = tempfile.mktemp()\nopen(path, \"w\").write(data)",
+    "secure_example": "with tempfile.NamedTemporaryFile(\"w\", delete=False) as tmp:\n    tmp.write(data)",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/377.html"
+    ]
+  },
+  "xxe": {
+    "why_dangerous": "Default XML parsers may expand external entities or trigger DTD entity expansion bombs (Billion Laughs), disclosing local files or exhausting memory.",
+    "remediation_steps": [
+      "Use defusedxml (defusedxml.ElementTree) instead of stdlib xml.etree.ElementTree or minidom for untrusted XML."
+    ],
+    "insecure_example": "import xml.etree.ElementTree as ET\ntree = ET.fromstring(untrusted_xml)",
+    "secure_example": "import defusedxml.ElementTree as ET\ntree = ET.fromstring(untrusted_xml)",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/611.html"
+    ]
+  },
+  "ssrf": {
+    "why_dangerous": "Passing user-controlled URLs to server-side HTTP clients allows probing internal services, localhost ports, or cloud instance metadata endpoints.",
+    "remediation_steps": [
+      "Allowlist permitted URL schemes (https only) and hostnames.",
+      "Resolve destination IP addresses and block private, loopback, and link-local ranges (169.254.169.254) before connecting."
+    ],
+    "insecure_example": "resp = requests.get(request.args['url'])",
+    "secure_example": "validate_external_https_url(user_url)\nresp = requests.get(user_url, allow_redirects=False, timeout=5)",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/918.html"
+    ]
+  },
+  "vulnerable-dependency": {
+    "why_dangerous": "Known CVEs in pinned third-party libraries expose your application to publicly documented exploits.",
+    "remediation_steps": [
+      "Upgrade the affected dependency to the recommended patched version or higher.",
+      "Re-run tests and regenerate your lockfile cleanly."
+    ],
+    "insecure_example": "requests==2.19.0",
+    "secure_example": "requests>=2.32.0",
+    "references": [
+      "https://osv.dev/"
+    ]
+  },
+  "unpinned-dependency": {
+    "why_dangerous": "Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.",
+    "remediation_steps": [
+      "Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions."
+    ],
+    "insecure_example": "flask>=2.0",
+    "secure_example": "flask==3.1.0",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/1104.html"
+    ]
+  },
+  "security-misconfiguration": {
+    "why_dangerous": "Over-privileged runtime settings (e.g., privileged containers, permissive CORS, root users) drastically widen post-exploitation impact.",
+    "remediation_steps": [
+      "Apply least privilege: drop privileged: true, run containers as non-root UID, and restrict network exposure."
+    ],
+    "insecure_example": "services:\n  web:\n    privileged: true",
+    "secure_example": "services:\n  web:\n    user: \"1000:1000\"\n    security_opt:\n      - no-new-privileges:true",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/250.html"
+    ]
+  },
+  "memory-safety": {
+    "why_dangerous": "Unbounded string/memory operations (gets, strcpy, sprintf) write past fixed stack/heap buffers, causing crashes or arbitrary code execution.",
+    "remediation_steps": [
+      "Replace unbounded C functions with bounded alternatives (fgets, snprintf, strlcpy/memcpy with explicit bounds)."
+    ],
+    "insecure_example": "strcpy(buf, user_input);",
+    "secure_example": "snprintf(buf, sizeof(buf), \"%s\", user_input);",
+    "references": [
+      "https://cwe.mitre.org/data/definitions/120.html"
+    ]
+  },
+  "general": {
+    "why_dangerous": "Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.",
+    "remediation_steps": [
+      "Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively."
+    ],
+    "insecure_example": "# Unvalidated or unsafe pattern flagged by SAST",
+    "secure_example": "# Validated input, explicit error handling, and least privilege",
+    "references": [
+      "https://owasp.org/Top10/"
+    ]
+  }
+}
