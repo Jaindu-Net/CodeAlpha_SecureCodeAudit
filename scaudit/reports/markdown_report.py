@@ -2,7 +2,16 @@
 
 from __future__ import annotations
 
+import re
+
 from scaudit.normalize.schema import ScanResult
+
+_DUNDER_RE = re.compile(r"(?<!`)(__[A-Za-z0-9_]+__)(?!`)")
+
+
+def _wrap_dunder(text: str) -> str:
+    """Wrap bare dunder tokens like __pycache__ in backticks to avoid Markdownlint MD050."""
+    return _DUNDER_RE.sub(r"`\1`", text)
 
 
 def render_markdown_report(scan: ScanResult) -> str:
@@ -38,9 +47,11 @@ def render_markdown_report(scan: ScanResult) -> str:
         "| :--- | :--- | :--- | ---: | ---: | :--- |",
     ]
     for tr in scan.tool_runs:
+        ver_cell = f"`{tr.tool_version.replace('`', '')}`" if tr.tool_version else "-"
+        note_cell = _wrap_dunder((tr.error_message or "-").replace("|", "\\|"))
         lines.append(
-            f"| `{tr.tool_name}` | {tr.status.value} | {tr.tool_version or '-'} | "
-            f"{tr.finding_count} | {tr.duration_ms} | {tr.error_message or '-'} |"
+            f"| `{tr.tool_name}` | {tr.status.value} | {ver_cell} | "
+            f"{tr.finding_count} | {tr.duration_ms} | {note_cell} |"
         )
 
     lines.extend(["", "## Top Riskiest Files", ""])
@@ -76,16 +87,16 @@ def render_markdown_report(scan: ScanResult) -> str:
         if f.location.snippet_masked:
             lines.extend(["```text", f.location.snippet_masked, "```", ""])
         if f.enrichment.why_dangerous:
-            lines.extend([f"**Why this is dangerous:** {f.enrichment.why_dangerous}", ""])
+            lines.extend([f"**Why this is dangerous:** {_wrap_dunder(f.enrichment.why_dangerous)}", ""])
         if f.enrichment.remediation_steps:
-            lines.append("**How to fix:**")
+            lines.extend(["**How to fix:**", ""])
             for step in f.enrichment.remediation_steps:
-                lines.append(f"- {step}")
+                lines.append(f"- {_wrap_dunder(step)}")
             lines.append("")
 
     if scan.skipped_files:
         lines.extend(["## Skipped / Unsupported Files", ""])
         for sf in scan.skipped_files[:50]:
-            lines.append(f"- `{sf.rel_path}` — `{sf.reason}` ({sf.detail})")
+            lines.append(f"- `{sf.rel_path}` — `{sf.reason}` ({_wrap_dunder(sf.detail)})")
 
-    return "\n".join(lines)
+    return "\n".join(lines).rstrip("\n") + "\n"

@@ -92,9 +92,13 @@ def test_html_report_and_coding_guide_escape_xss() -> None:
 
     guide_md = render_coding_guide(scan, fmt="md")
     assert "CWE-79" in guide_md
+    assert guide_md.endswith("\n") and not guide_md.endswith("\n\n")
+    assert "**Recommended Controls:**\n\n- " in guide_md
 
     md_out = render_markdown_report(scan)
     assert "scn_rep01" in md_out
+    assert md_out.endswith("\n") and not md_out.endswith("\n\n")
+    assert "**How to fix:**\n\n- " in md_out
 
     json_out = render_json_report(scan)
     assert json.loads(json_out)["scan_id"] == "scn_rep01"

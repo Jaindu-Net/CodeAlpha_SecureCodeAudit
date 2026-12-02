@@ -52,7 +52,7 @@ def render_coding_guide(scan: ScanResult, fmt: str = "md") -> str:
     ]
     if not seen_families:
         lines.append("No active vulnerability classes were discovered in this scan.")
-        return "\n".join(lines)
+        return "\n".join(lines).rstrip("\n") + "\n"
 
     for fam, info in seen_families.items():
         enr = info["enrichment"]
@@ -66,6 +66,7 @@ def render_coding_guide(scan: ScanResult, fmt: str = "md") -> str:
                 f"**Why it matters:** {enr.why_dangerous}",
                 "",
                 "**Recommended Controls:**",
+                "",
             ]
         )
         for step in enr.remediation_steps:
@@ -74,6 +75,7 @@ def render_coding_guide(scan: ScanResult, fmt: str = "md") -> str:
             [
                 "",
                 "**Insecure vs. Secure Example:**",
+                "",
                 "```python",
                 "# Insecure",
                 enr.insecure_example,
@@ -84,4 +86,4 @@ def render_coding_guide(scan: ScanResult, fmt: str = "md") -> str:
                 "",
             ]
         )
-    return "\n".join(lines)
+    return "\n".join(lines).rstrip("\n") + "\n"
