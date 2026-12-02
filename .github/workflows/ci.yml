@@ -1,0 +1,39 @@
+name: SecureCodeAudit CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-lint:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install SecureCodeAudit with dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Run Ruff lint checks
+        run: ruff check scaudit tests
+      - name: Run pytest suite
+        run: pytest
+      - name: Verify custom Semgrep rule tests
+        run: scaudit rules test
+      - name: Self-audit scaudit source with SARIF output
+        run: scaudit scan scaudit --offline --fail-on critical --format sarif --output self-audit.sarif
+      - name: Upload SARIF artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scaudit-sarif-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: self-audit.sarif

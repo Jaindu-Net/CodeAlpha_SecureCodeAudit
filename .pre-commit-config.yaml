@@ -1,0 +1,18 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+
+  - repo: local
+    hooks:
+      - id: scaudit-local
+        name: SecureCodeAudit static security check
+        entry: scaudit scan . --tools bandit,secrets,ast_python --offline --fail-on high
+        language: system
+        pass_filenames: false
+        always_run: true
