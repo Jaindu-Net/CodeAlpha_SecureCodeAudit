@@ -1,0 +1,118 @@
+rules:
+  - id: scaudit.python.unsafe-yaml-load
+    patterns:
+      - pattern: yaml.load(...)
+      - pattern-not: yaml.load(..., Loader=yaml.SafeLoader, ...)
+      - pattern-not: yaml.load(..., Loader=yaml.CSafeLoader, ...)
+    message: "Unsafe yaml.load() without SafeLoader can execute arbitrary Python objects."
+    languages: [python]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-502: Deserialization of Untrusted Data"
+      owasp: "A08:2025 - Software or Data Integrity Failures"
+      vuln_family: insecure-deserialization
+      confidence: HIGH
+
+  - id: scaudit.python.pickle-deserialization
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+      - pattern: cPickle.loads(...)
+    message: "Deserializing untrusted data with pickle enables arbitrary code execution."
+    languages: [python]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-502: Deserialization of Untrusted Data"
+      owasp: "A08:2025 - Software or Data Integrity Failures"
+      vuln_family: insecure-deserialization
+      confidence: HIGH
+
+  - id: scaudit.python.dynamic-eval-exec
+    patterns:
+      - pattern-either:
+          - pattern: eval($X)
+          - pattern: exec($X)
+      - pattern-not: eval("...")
+      - pattern-not: exec("...")
+    message: "Dynamic eval()/exec() execution allows arbitrary code injection."
+    languages: [python]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-94: Improper Control of Generation of Code"
+      owasp: "A05:2025 - Injection"
+      vuln_family: code-injection
+      confidence: HIGH
+
+  - id: scaudit.python.subprocess-shell-true
+    pattern-either:
+      - pattern: subprocess.run(..., shell=True, ...)
+      - pattern: subprocess.Popen(..., shell=True, ...)
+      - pattern: subprocess.call(..., shell=True, ...)
+      - pattern: subprocess.check_output(..., shell=True, ...)
+      - pattern: os.system(...)
+    message: "Shell command execution with shell=True or os.system() risks OS command injection."
+    languages: [python]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-78: OS Command Injection"
+      owasp: "A05:2025 - Injection"
+      vuln_family: command-injection
+      confidence: HIGH
+
+  - id: scaudit.python.sql-string-formatting
+    pattern-either:
+      - pattern: $CUR.execute(f"...", ...)
+      - pattern: $CUR.execute("..." % ..., ...)
+      - pattern: $CUR.execute("...".format(...), ...)
+      - pattern: $CUR.execute($A + $B, ...)
+    message: "Formatted or concatenated SQL passed to execute() enables SQL injection."
+    languages: [python]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-89: SQL Injection"
+      owasp: "A05:2025 - Injection"
+      vuln_family: sql-injection
+      confidence: HIGH
+
+  - id: scaudit.python.requests-verify-false
+    pattern-either:
+      - pattern: requests.get(..., verify=False, ...)
+      - pattern: requests.post(..., verify=False, ...)
+      - pattern: requests.put(..., verify=False, ...)
+      - pattern: requests.delete(..., verify=False, ...)
+      - pattern: requests.request(..., verify=False, ...)
+    message: "TLS certificate verification disabled (verify=False), enabling MITM attacks."
+    languages: [python]
+    severity: WARNING
+    metadata:
+      cwe: "CWE-295: Improper Certificate Validation"
+      owasp: "A04:2025 - Cryptographic Failures"
+      vuln_family: tls-verification-disabled
+      confidence: HIGH
+
+  - id: scaudit.python.flask-debug-true
+    pattern: $APP.run(..., debug=True, ...)
+    message: "Flask debug=True exposes the interactive Werkzeug debugger to remote attackers."
+    languages: [python]
+    severity: WARNING
+    metadata:
+      cwe: "CWE-489: Active Debug Code"
+      owasp: "A02:2025 - Security Misconfiguration"
+      vuln_family: debug-enabled
+      confidence: HIGH
+
+  - id: scaudit.python.weak-hash-md5-sha1
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.md5(...)
+          - pattern: hashlib.sha1(...)
+      - pattern-not: hashlib.md5(..., usedforsecurity=False)
+      - pattern-not: hashlib.sha1(..., usedforsecurity=False)
+    message: "MD5/SHA-1 are broken for security-sensitive hashing or passwords."
+    languages: [python]
+    severity: WARNING
+    metadata:
+      cwe: "CWE-328: Use of Weak Hash"
+      owasp: "A04:2025 - Cryptographic Failures"
+      vuln_family: weak-crypto
+      confidence: MEDIUM

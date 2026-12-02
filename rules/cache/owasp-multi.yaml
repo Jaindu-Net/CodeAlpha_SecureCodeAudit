@@ -1,0 +1,150 @@
+rules:
+  - id: scaudit.js.eval-injection
+    pattern-either:
+      - pattern: eval($X)
+      - pattern: new Function($X)
+    message: "Dynamic JavaScript code evaluation via eval() or Function() enables code injection / XSS."
+    languages: [javascript, typescript]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-95: Eval Injection"
+      owasp: "A05:2025 - Injection"
+      vuln_family: code-injection
+      confidence: HIGH
+
+  - id: scaudit.js.dom-xss-innerhtml
+    pattern-either:
+      - pattern: $EL.innerHTML = $VAL
+      - pattern: document.write($VAL)
+    message: "Direct assignment to innerHTML/document.write risks DOM-based Cross-Site Scripting (XSS)."
+    languages: [javascript, typescript]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-79: Cross-site Scripting"
+      owasp: "A05:2025 - Injection"
+      vuln_family: xss
+      confidence: MEDIUM
+
+  - id: scaudit.js.child-process-exec
+    pattern-either:
+      - pattern: require("child_process").exec(...)
+      - pattern: require('child_process').exec(...)
+      - pattern: |
+          const { ..., exec, ... } = require("child_process");
+          ...
+          exec(...);
+      - pattern: |
+          import { ..., exec, ... } from "child_process";
+          ...
+          exec(...);
+      - pattern: |
+          $CP = require("child_process");
+          ...
+          $CP.exec(...);
+    message: "child_process.exec() invokes a shell and risks OS command injection; prefer execFile()."
+    languages: [javascript, typescript]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-78: OS Command Injection"
+      owasp: "A05:2025 - Injection"
+      vuln_family: command-injection
+      confidence: HIGH
+
+  - id: scaudit.java.sql-concat
+    pattern: $STMT.executeQuery($A + $B)
+    message: "String-concatenated SQL query in Statement.executeQuery(); use PreparedStatement."
+    languages: [java]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-89: SQL Injection"
+      owasp: "A05:2025 - Injection"
+      vuln_family: sql-injection
+      confidence: HIGH
+
+  - id: scaudit.java.runtime-exec
+    pattern: Runtime.getRuntime().exec($CMD)
+    message: "Runtime.exec() with dynamic command risks OS command injection."
+    languages: [java]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-78: OS Command Injection"
+      owasp: "A05:2025 - Injection"
+      vuln_family: command-injection
+      confidence: MEDIUM
+
+  - id: scaudit.php.dangerous-exec-eval
+    pattern-either:
+      - pattern: eval($X);
+      - pattern: shell_exec($X);
+      - pattern: system($X);
+    message: "Dangerous PHP eval/shell execution sink; validate inputs and avoid shell invocation."
+    languages: [php]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-78: OS Command Injection"
+      owasp: "A05:2025 - Injection"
+      vuln_family: command-injection
+      confidence: HIGH
+
+  - id: scaudit.go.tls-insecure-skip-verify
+    pattern: "InsecureSkipVerify: true"
+    message: "TLS InsecureSkipVerify: true disables certificate validation in Go TLS clients."
+    languages: [go]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-295: Improper Certificate Validation"
+      owasp: "A04:2025 - Cryptographic Failures"
+      vuln_family: tls-verification-disabled
+      confidence: HIGH
+
+  - id: scaudit.go.shell-command-exec
+    pattern-either:
+      - pattern: exec.Command("sh", "-c", $CMD)
+      - pattern: exec.Command("bash", "-c", $CMD)
+    message: "Invoking sh/bash -c via exec.Command risks OS command injection."
+    languages: [go]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-78: OS Command Injection"
+      owasp: "A05:2025 - Injection"
+      vuln_family: command-injection
+      confidence: HIGH
+
+  - id: scaudit.c.unsafe-buffer-functions
+    pattern-either:
+      - pattern: gets(...)
+      - pattern: strcpy(...)
+      - pattern: strcat(...)
+      - pattern: sprintf(...)
+    message: "Unbounded C string function risks stack/heap buffer overflow."
+    languages: [c, cpp]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-120: Buffer Copy without Checking Size of Input"
+      owasp: "A06:2025 - Insecure Design"
+      vuln_family: memory-safety
+      confidence: HIGH
+
+  - id: scaudit.ruby.unsafe-eval-marshal
+    pattern-either:
+      - pattern: eval($X)
+      - pattern: Marshal.load($X)
+    message: "Unsafe Ruby eval() or Marshal.load() risks remote code execution."
+    languages: [ruby]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-502: Deserialization of Untrusted Data"
+      owasp: "A08:2025 - Software or Data Integrity Failures"
+      vuln_family: insecure-deserialization
+      confidence: HIGH
+
+  - id: scaudit.docker.privileged-compose
+    pattern: "privileged: true"
+    message: "Docker container running with privileged: true grants near-host root capabilities."
+    languages: [yaml]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-250: Execution with Unnecessary Privileges"
+      owasp: "A02:2025 - Security Misconfiguration"
+      vuln_family: security-misconfiguration
+      confidence: HIGH
