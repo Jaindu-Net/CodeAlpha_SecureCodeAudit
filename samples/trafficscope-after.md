@@ -23,11 +23,11 @@
 
 | Analyzer | Status | Version | Findings | Duration (ms) | Notes |
 | :--- | :--- | :--- | ---: | ---: | :--- |
-| `bandit` | success | __main__.py 1.9.4 | 18 | 1722 | - |
-| `semgrep` | success | semgrep 1.187.0 | 0 | 5492 | - |
-| `secrets` | success | detect-secrets installed + regex/entropy | 0 | 2562 | - |
-| `deps` | success | static-manifest + OSV API v1 | 8 | 61 | - |
-| `ast_python` | success | stdlib ast (Python 3.13.13) | 0 | 123 | - |
+| `bandit` | success | `__main__.py 1.9.4` | 18 | 1722 | - |
+| `semgrep` | success | `semgrep 1.187.0` | 0 | 5492 | - |
+| `secrets` | success | `detect-secrets installed + regex/entropy` | 0 | 2562 | - |
+| `deps` | success | `static-manifest + OSV API v1` | 8 | 61 | - |
+| `ast_python` | success | `stdlib ast (Python 3.13.13)` | 0 | 123 | - |
 
 ## Top Riskiest Files
 
@@ -62,6 +62,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 2. [INFO] Assert Used (`fnd_6ba6edf5e4ba`)
@@ -84,6 +85,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 3. [INFO] Assert Used (`fnd_6131e725d25b`)
@@ -106,6 +108,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 4. [INFO] Assert Used (`fnd_c7891bcf9f3f`)
@@ -128,6 +131,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 5. [INFO] Assert Used (`fnd_25a839b043b3`)
@@ -150,6 +154,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 6. [INFO] Assert Used (`fnd_aead0838230c`)
@@ -172,6 +177,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 7. [INFO] Assert Used (`fnd_8b749181b7af`)
@@ -194,6 +200,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 8. [INFO] Assert Used (`fnd_5d8c8a638ebb`)
@@ -216,6 +223,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 9. [INFO] Assert Used (`fnd_ba4ee66c03c9`)
@@ -238,6 +246,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 10. [INFO] Assert Used (`fnd_e600cf7cf0bf`)
@@ -260,6 +269,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 11. [INFO] Assert Used (`fnd_afa6ee60508e`)
@@ -282,6 +292,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 12. [INFO] Assert Used (`fnd_9832fb16f26b`)
@@ -304,6 +315,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 13. [INFO] Assert Used (`fnd_8760be753027`)
@@ -326,6 +338,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 14. [INFO] Assert Used (`fnd_3a20408eb795`)
@@ -348,6 +361,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 15. [INFO] Assert Used (`fnd_435b4655d7aa`)
@@ -370,6 +384,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 16. [INFO] Unpinned dependency 'scapy' cannot be verified statically (`fnd_5260d56de66b`)
@@ -389,6 +404,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 17. [INFO] Unpinned dependency 'rich' cannot be verified statically (`fnd_5a5ae4f541ab`)
@@ -409,6 +425,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 18. [INFO] Unpinned dependency 'textual' cannot be verified statically (`fnd_86f0df2ccecc`)
@@ -429,6 +446,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 19. [INFO] Unpinned dependency 'numpy' cannot be verified statically (`fnd_43e3bbe81440`)
@@ -449,6 +467,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 20. [INFO] Unpinned dependency 'pandas' cannot be verified statically (`fnd_51c111c344df`)
@@ -469,6 +488,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 21. [INFO] Unpinned dependency 'scikit-learn' cannot be verified statically (`fnd_172c2fe9467f`)
@@ -489,6 +509,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 22. [INFO] Unpinned dependency 'pytest' cannot be verified statically (`fnd_c8df93e4769a`)
@@ -509,6 +530,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 23. [INFO] Unpinned dependency 'flask' cannot be verified statically (`fnd_606364524623`)
@@ -528,6 +550,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ## Skipped / Unsupported Files
@@ -535,28 +558,28 @@
 - `.git` — `ignored_vendor_dir` (Excluded standard directory '.git'.)
 - `.pytest_cache` — `ignored_vendor_dir` (Excluded standard directory '.pytest_cache'.)
 - `.venv` — `ignored_vendor_dir` (Excluded standard directory '.venv'.)
-- `__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
+- `__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
 - `.gitignore` — `unsupported_extension` (Extension '(none)' is unsupported.)
 - `LICENSE` — `unsupported_extension` (Extension '(none)' is unsupported.)
 - `README.md` — `unsupported_extension` (Extension '.md' is unsupported.)
-- `analyzer/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `analyzer/rules/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `capture/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `dashboard/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `dashboard/web/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
+- `analyzer/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `analyzer/rules/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `capture/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `dashboard/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `dashboard/web/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
 - `dashboard/web/static/css/style.css` — `unsupported_extension` (Extension '.css' is unsupported.)
-- `dashboard/widgets/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
+- `dashboard/widgets/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
 - `docs/architecture.md` — `unsupported_extension` (Extension '.md' is unsupported.)
 - `docs/benchmark_results.md` — `unsupported_extension` (Extension '.md' is unsupported.)
-- `export/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `fingerprint/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
+- `export/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `fingerprint/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
 - `output/pcap/http_test.pcap` — `binary_file` (Binary asset skipped.)
 - `output/pcap/live_20261125_172316_542144.pcap` — `oversized` (11026897 bytes exceeds single-file cap.)
 - `output/pcap/my_capture.pcap` — `binary_file` (Binary asset skipped.)
-- `parser/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `parser/layers/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `parser/protocols/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `profiler/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `reassembly/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
+- `parser/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `parser/layers/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `parser/protocols/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `profiler/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `reassembly/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
 - `tests/.pytest_cache` — `ignored_vendor_dir` (Excluded standard directory '.pytest_cache'.)
-- `tests/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
+- `tests/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)

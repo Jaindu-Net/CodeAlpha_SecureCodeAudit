@@ -23,11 +23,11 @@
 
 | Analyzer | Status | Version | Findings | Duration (ms) | Notes |
 | :--- | :--- | :--- | ---: | ---: | :--- |
-| `bandit` | success | __main__.py 1.9.4 | 24 | 1765 | - |
-| `semgrep` | success | semgrep 1.187.0 | 0 | 5263 | - |
-| `secrets` | success | detect-secrets installed + regex/entropy | 0 | 3014 | - |
-| `deps` | success | static-manifest + OSV API v1 | 11 | 85 | - |
-| `ast_python` | success | stdlib ast (Python 3.13.13) | 3 | 117 | - |
+| `bandit` | success | `__main__.py 1.9.4` | 24 | 1765 | - |
+| `semgrep` | success | `semgrep 1.187.0` | 0 | 5263 | - |
+| `secrets` | success | `detect-secrets installed + regex/entropy` | 0 | 3014 | - |
+| `deps` | success | `static-manifest + OSV API v1` | 11 | 85 | - |
+| `ast_python` | success | `stdlib ast (Python 3.13.13)` | 3 | 117 | - |
 
 ## Top Riskiest Files
 
@@ -66,6 +66,7 @@
 **Why this is dangerous:** String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.
 
 **How to fix:**
+
 - Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).
 - Use ORM query builders safely without raw SQL string interpolation.
 - Apply least-privilege database roles for the application connection.
@@ -90,6 +91,7 @@
 **Why this is dangerous:** String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.
 
 **How to fix:**
+
 - Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).
 - Use ORM query builders safely without raw SQL string interpolation.
 - Apply least-privilege database roles for the application connection.
@@ -114,6 +116,7 @@
 **Why this is dangerous:** String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.
 
 **How to fix:**
+
 - Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).
 - Use ORM query builders safely without raw SQL string interpolation.
 - Apply least-privilege database roles for the application connection.
@@ -138,6 +141,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 5. [MEDIUM] Hardcoded Bind All Interfaces (`fnd_ab049858667b`)
@@ -160,6 +164,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 6. [MEDIUM] Hardcoded Bind All Interfaces (`fnd_bb835fd9a420`)
@@ -182,6 +187,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 7. [MEDIUM] Hardcoded Bind All Interfaces (`fnd_09cc3ff71fa5`)
@@ -204,6 +210,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 8. [MEDIUM] Blacklist (`fnd_8c3a419c511b`)
@@ -226,6 +233,7 @@
 **Why this is dangerous:** Passing user-controlled URLs to server-side HTTP clients allows probing internal services, localhost ports, or cloud instance metadata endpoints.
 
 **How to fix:**
+
 - Allowlist permitted URL schemes (https only) and hostnames.
 - Resolve destination IP addresses and block private, loopback, and link-local ranges (169.254.169.254) before connecting.
 
@@ -249,6 +257,7 @@
 **Why this is dangerous:** Passing user-controlled URLs to server-side HTTP clients allows probing internal services, localhost ports, or cloud instance metadata endpoints.
 
 **How to fix:**
+
 - Allowlist permitted URL schemes (https only) and hostnames.
 - Resolve destination IP addresses and block private, loopback, and link-local ranges (169.254.169.254) before connecting.
 
@@ -272,6 +281,7 @@
 **Why this is dangerous:** Passing user-controlled URLs to server-side HTTP clients allows probing internal services, localhost ports, or cloud instance metadata endpoints.
 
 **How to fix:**
+
 - Allowlist permitted URL schemes (https only) and hostnames.
 - Resolve destination IP addresses and block private, loopback, and link-local ranges (169.254.169.254) before connecting.
 
@@ -295,6 +305,7 @@
 **Why this is dangerous:** Passing user-controlled URLs to server-side HTTP clients allows probing internal services, localhost ports, or cloud instance metadata endpoints.
 
 **How to fix:**
+
 - Allowlist permitted URL schemes (https only) and hostnames.
 - Resolve destination IP addresses and block private, loopback, and link-local ranges (169.254.169.254) before connecting.
 
@@ -318,6 +329,7 @@
 **Why this is dangerous:** Passing user-controlled URLs to server-side HTTP clients allows probing internal services, localhost ports, or cloud instance metadata endpoints.
 
 **How to fix:**
+
 - Allowlist permitted URL schemes (https only) and hostnames.
 - Resolve destination IP addresses and block private, loopback, and link-local ranges (169.254.169.254) before connecting.
 
@@ -349,6 +361,7 @@
 **Why this is dangerous:** String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.
 
 **How to fix:**
+
 - Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).
 - Use ORM query builders safely without raw SQL string interpolation.
 - Apply least-privilege database roles for the application connection.
@@ -376,6 +389,7 @@
 **Why this is dangerous:** String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.
 
 **How to fix:**
+
 - Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).
 - Use ORM query builders safely without raw SQL string interpolation.
 - Apply least-privilege database roles for the application connection.
@@ -416,6 +430,7 @@
 **Why this is dangerous:** String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.
 
 **How to fix:**
+
 - Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).
 - Use ORM query builders safely without raw SQL string interpolation.
 - Apply least-privilege database roles for the application connection.
@@ -440,6 +455,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 17. [MEDIUM] Hardcoded Bind All Interfaces (`fnd_996ccb19547e`)
@@ -462,6 +478,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 18. [LOW] Start Process With Partial Path (`fnd_2ef906059061`)
@@ -490,6 +507,7 @@
 **Why this is dangerous:** Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.
 
 **How to fix:**
+
 - Pass commands as an explicit argument list to subprocess.run(..., shell=False).
 - Validate and allowlist any user-controlled arguments (filenames, flags) strictly.
 - Avoid os.system(), os.popen(), and child_process.exec() entirely.
@@ -514,6 +532,7 @@
 **Why this is dangerous:** Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.
 
 **How to fix:**
+
 - Pass commands as an explicit argument list to subprocess.run(..., shell=False).
 - Validate and allowlist any user-controlled arguments (filenames, flags) strictly.
 - Avoid os.system(), os.popen(), and child_process.exec() entirely.
@@ -538,6 +557,7 @@
 **Why this is dangerous:** Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.
 
 **How to fix:**
+
 - Pass commands as an explicit argument list to subprocess.run(..., shell=False).
 - Validate and allowlist any user-controlled arguments (filenames, flags) strictly.
 - Avoid os.system(), os.popen(), and child_process.exec() entirely.
@@ -562,6 +582,7 @@
 **Why this is dangerous:** Python's standard `random` module uses Mersenne Twister, whose state can be reconstructed from observed outputs to predict reset tokens or session IDs.
 
 **How to fix:**
+
 - Replace random.* with the stdlib `secrets` module (secrets.token_urlsafe, secrets.randbelow) for tokens, keys, and OTPs.
 
 ### 22. [INFO] Unpinned dependency 'PyYAML' cannot be verified statically (`fnd_7573dc47a857`)
@@ -582,6 +603,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 23. [INFO] Unpinned dependency 'watchdog' cannot be verified statically (`fnd_ba39b995ee75`)
@@ -602,6 +624,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 24. [INFO] Unpinned dependency 'winotify' cannot be verified statically (`fnd_5a0aaf2a774a`)
@@ -622,6 +645,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 25. [INFO] Unpinned dependency 'numpy' cannot be verified statically (`fnd_108821dda521`)
@@ -642,6 +666,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 26. [INFO] Unpinned dependency 'pandas' cannot be verified statically (`fnd_8a4a6b03af63`)
@@ -662,6 +687,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 27. [INFO] Unpinned dependency 'scikit-learn' cannot be verified statically (`fnd_46b4086120ac`)
@@ -682,6 +708,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 28. [INFO] Unpinned dependency 'joblib' cannot be verified statically (`fnd_493ffec65bbf`)
@@ -702,6 +729,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 29. [INFO] Unpinned dependency 'streamlit' cannot be verified statically (`fnd_dd8a717637e8`)
@@ -722,6 +750,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 30. [INFO] Unpinned dependency 'plotly' cannot be verified statically (`fnd_408db0cb03fc`)
@@ -742,6 +771,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 31. [INFO] Unpinned dependency 'pytest' cannot be verified statically (`fnd_0397a9b2330d`)
@@ -762,6 +792,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 32. [INFO] Unpinned dependency 'pytest-asyncio' cannot be verified statically (`fnd_b5df861108ff`)
@@ -781,6 +812,7 @@
 **Why this is dangerous:** Open version ranges without a lockfile prevent deterministic builds and static vulnerability verification.
 
 **How to fix:**
+
 - Generate a deterministic lockfile (uv.lock, poetry.lock, or pip-compile requirements.txt) with exact == versions.
 
 ### 33. [INFO] Blacklist (`fnd_ca1dd63c90fa`)
@@ -803,6 +835,7 @@
 **Why this is dangerous:** Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.
 
 **How to fix:**
+
 - Pass commands as an explicit argument list to subprocess.run(..., shell=False).
 - Validate and allowlist any user-controlled arguments (filenames, flags) strictly.
 - Avoid os.system(), os.popen(), and child_process.exec() entirely.
@@ -827,6 +860,7 @@
 **Why this is dangerous:** Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.
 
 **How to fix:**
+
 - Pass commands as an explicit argument list to subprocess.run(..., shell=False).
 - Validate and allowlist any user-controlled arguments (filenames, flags) strictly.
 - Avoid os.system(), os.popen(), and child_process.exec() entirely.
@@ -851,6 +885,7 @@
 **Why this is dangerous:** Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.
 
 **How to fix:**
+
 - Pass commands as an explicit argument list to subprocess.run(..., shell=False).
 - Validate and allowlist any user-controlled arguments (filenames, flags) strictly.
 - Avoid os.system(), os.popen(), and child_process.exec() entirely.
@@ -875,6 +910,7 @@
 **Why this is dangerous:** Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.
 
 **How to fix:**
+
 - Pass commands as an explicit argument list to subprocess.run(..., shell=False).
 - Validate and allowlist any user-controlled arguments (filenames, flags) strictly.
 - Avoid os.system(), os.popen(), and child_process.exec() entirely.
@@ -884,7 +920,7 @@
 - `.git` — `ignored_vendor_dir` (Excluded standard directory '.git'.)
 - `.pytest_cache` — `ignored_vendor_dir` (Excluded standard directory '.pytest_cache'.)
 - `.venv` — `ignored_vendor_dir` (Excluded standard directory '.venv'.)
-- `__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
+- `__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
 - `.gitignore` — `unsupported_extension` (Extension '(none)' is unsupported.)
 - `LICENSE` — `unsupported_extension` (Extension '(none)' is unsupported.)
 - `README.md` — `unsupported_extension` (Extension '.md' is unsupported.)
@@ -910,24 +946,24 @@
 - `config/suricata.yaml.template` — `unsupported_extension` (Extension '.template' is unsupported.)
 - `config/suricata_notes.md` — `unsupported_extension` (Extension '.md' is unsupported.)
 - `config/threshold.config` — `unsupported_extension` (Extension '.config' is unsupported.)
-- `core/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `correlation/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `dashboard/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
+- `core/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `correlation/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `dashboard/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
 - `data/sentinel_forensics.db` — `binary_file` (Binary asset skipped.)
 - `docs/architecture.md` — `unsupported_extension` (Extension '.md' is unsupported.)
 - `docs/demo_script.md` — `unsupported_extension` (Extension '.md' is unsupported.)
 - `docs/limitations_and_gaps.md` — `unsupported_extension` (Extension '.md' is unsupported.)
 - `docs/ml_methodology.md` — `unsupported_extension` (Extension '.md' is unsupported.)
 - `docs/windows_suricata_setup.md` — `unsupported_extension` (Extension '.md' is unsupported.)
-- `honeypot/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
+- `honeypot/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
 - `logs/fast.log` — `unsupported_extension` (Extension '.log' is unsupported.)
 - `logs/honeypot_events.jsonl` — `unsupported_extension` (Extension '.jsonl' is unsupported.)
 - `logs/response_audit.jsonl` — `unsupported_extension` (Extension '.jsonl' is unsupported.)
 - `logs/stats.log` — `unsupported_extension` (Extension '.log' is unsupported.)
 - `logs/suricata.log` — `unsupported_extension` (Extension '.log' is unsupported.)
-- `ml_anomaly/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `response/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
+- `ml_anomaly/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `response/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
 - `rules/local.rules` — `unsupported_extension` (Extension '.rules' is unsupported.)
-- `scripts/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `storage/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `tests/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
+- `scripts/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `storage/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `tests/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)

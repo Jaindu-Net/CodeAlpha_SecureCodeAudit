@@ -23,11 +23,11 @@
 
 | Analyzer | Status | Version | Findings | Duration (ms) | Notes |
 | :--- | :--- | :--- | ---: | ---: | :--- |
-| `bandit` | success | __main__.py 1.9.4 | 2 | 781 | - |
-| `semgrep` | success | semgrep 1.187.0 | 0 | 4657 | - |
-| `secrets` | success | detect-secrets installed + regex/entropy | 0 | 354 | - |
-| `deps` | skipped | static-manifest + OSV API v1 | 0 | 0 | No dependency manifests or lockfiles detected. |
-| `ast_python` | success | stdlib ast (Python 3.13.13) | 0 | 6 | - |
+| `bandit` | success | `__main__.py 1.9.4` | 2 | 781 | - |
+| `semgrep` | success | `semgrep 1.187.0` | 0 | 4657 | - |
+| `secrets` | success | `detect-secrets installed + regex/entropy` | 0 | 354 | - |
+| `deps` | skipped | `static-manifest + OSV API v1` | 0 | 0 | No dependency manifests or lockfiles detected. |
+| `ast_python` | success | `stdlib ast (Python 3.13.13)` | 0 | 6 | - |
 
 ## Top Riskiest Files
 
@@ -57,6 +57,7 @@
 **Why this is dangerous:** Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.
 
 **How to fix:**
+
 - Pass commands as an explicit argument list to subprocess.run(..., shell=False).
 - Validate and allowlist any user-controlled arguments (filenames, flags) strictly.
 - Avoid os.system(), os.popen(), and child_process.exec() entirely.
@@ -81,13 +82,14 @@
 **Why this is dangerous:** Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.
 
 **How to fix:**
+
 - Pass commands as an explicit argument list to subprocess.run(..., shell=False).
 - Validate and allowlist any user-controlled arguments (filenames, flags) strictly.
 - Avoid os.system(), os.popen(), and child_process.exec() entirely.
 
 ## Skipped / Unsupported Files
 
-- `__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
+- `__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
 - `.gitignore` — `unsupported_extension` (Extension '(none)' is unsupported.)
 - `csp.txt` — `unsupported_extension` (Extension '.txt' is unsupported.)
 - `static/background.png` — `binary_file` (Binary asset skipped.)

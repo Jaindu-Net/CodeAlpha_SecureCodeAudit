@@ -23,11 +23,11 @@
 
 | Analyzer | Status | Version | Findings | Duration (ms) | Notes |
 | :--- | :--- | :--- | ---: | ---: | :--- |
-| `bandit` | success | __main__.py 1.9.4 | 10 | 1384 | - |
-| `semgrep` | success | semgrep 1.187.0 | 2 | 5227 | - |
-| `secrets` | success | detect-secrets installed + regex/entropy | 1 | 1760 | - |
-| `deps` | skipped | static-manifest + OSV API v1 | 0 | 0 | No dependency manifests or lockfiles detected. |
-| `ast_python` | success | stdlib ast (Python 3.13.13) | 5 | 105 | - |
+| `bandit` | success | `__main__.py 1.9.4` | 10 | 1384 | - |
+| `semgrep` | success | `semgrep 1.187.0` | 2 | 5227 | - |
+| `secrets` | success | `detect-secrets installed + regex/entropy` | 1 | 1760 | - |
+| `deps` | skipped | `static-manifest + OSV API v1` | 0 | 0 | No dependency manifests or lockfiles detected. |
+| `ast_python` | success | `stdlib ast (Python 3.13.13)` | 5 | 105 | - |
 
 ## Top Riskiest Files
 
@@ -66,6 +66,7 @@
 **Why this is dangerous:** String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.
 
 **How to fix:**
+
 - Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).
 - Use ORM query builders safely without raw SQL string interpolation.
 - Apply least-privilege database roles for the application connection.
@@ -93,6 +94,7 @@
 **Why this is dangerous:** String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.
 
 **How to fix:**
+
 - Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).
 - Use ORM query builders safely without raw SQL string interpolation.
 - Apply least-privilege database roles for the application connection.
@@ -117,6 +119,7 @@
 **Why this is dangerous:** String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.
 
 **How to fix:**
+
 - Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).
 - Use ORM query builders safely without raw SQL string interpolation.
 - Apply least-privilege database roles for the application connection.
@@ -141,6 +144,7 @@
 **Why this is dangerous:** Unescaped user input rendered into HTML templates or DOM sinks (innerHTML, mark_safe, render_template_string) executes attacker JavaScript in victim browsers.
 
 **How to fix:**
+
 - Rely on auto-escaping template engines (Jinja2 render_template with context variables).
 - Avoid mark_safe(), Markup(), and element.innerHTML with untrusted values; use textContent.
 - Enforce a strict Content-Security-Policy (CSP) header.
@@ -165,6 +169,7 @@
 **Why this is dangerous:** Unescaped user input rendered into HTML templates or DOM sinks (innerHTML, mark_safe, render_template_string) executes attacker JavaScript in victim browsers.
 
 **How to fix:**
+
 - Rely on auto-escaping template engines (Jinja2 render_template with context variables).
 - Avoid mark_safe(), Markup(), and element.innerHTML with untrusted values; use textContent.
 - Enforce a strict Content-Security-Policy (CSP) header.
@@ -189,6 +194,7 @@
 **Why this is dangerous:** Credentials, private keys, or API tokens committed to source code can be extracted from repositories, build artifacts, and logs to hijack external services.
 
 **How to fix:**
+
 - Revoke and rotate the exposed credential immediately.
 - Load secrets exclusively from environment variables or a dedicated secrets manager.
 - Add pre-commit secret scanning hooks to block future commits.
@@ -213,6 +219,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 8. [MEDIUM] Hardcoded Bind All Interfaces (`fnd_89478ce77c1a`)
@@ -235,6 +242,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 9. [LOW] Subprocess Without Shell Equals True (`fnd_9f3666a3c445`)
@@ -259,6 +267,7 @@
 **Why this is dangerous:** Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.
 
 **How to fix:**
+
 - Pass commands as an explicit argument list to subprocess.run(..., shell=False).
 - Validate and allowlist any user-controlled arguments (filenames, flags) strictly.
 - Avoid os.system(), os.popen(), and child_process.exec() entirely.
@@ -284,6 +293,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 11. [INFO] Blacklist (`fnd_8cae27d75c12`)
@@ -306,23 +316,24 @@
 **Why this is dangerous:** Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.
 
 **How to fix:**
+
 - Pass commands as an explicit argument list to subprocess.run(..., shell=False).
 - Validate and allowlist any user-controlled arguments (filenames, flags) strictly.
 - Avoid os.system(), os.popen(), and child_process.exec() entirely.
 
 ## Skipped / Unsupported Files
 
-- `__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `analyzers/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `cli/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `core/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `enrich/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `fixes/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `normalize/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `reports/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `scoring/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `storage/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
-- `web/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '__pycache__'.)
+- `__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `analyzers/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `cli/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `core/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `enrich/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `fixes/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `normalize/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `reports/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `scoring/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `storage/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
+- `web/__pycache__` — `ignored_vendor_dir` (Excluded standard directory '`__pycache__`'.)
 - `web/static/vendor` — `ignored_vendor_dir` (Excluded standard directory 'vendor'.)
 - `web/static/css/app.css` — `unsupported_extension` (Extension '.css' is unsupported.)
 - `web/static/css/pygments-dark.css` — `unsupported_extension` (Extension '.css' is unsupported.)

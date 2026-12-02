@@ -23,11 +23,11 @@
 
 | Analyzer | Status | Version | Findings | Duration (ms) | Notes |
 | :--- | :--- | :--- | ---: | ---: | :--- |
-| `bandit` | success | __main__.py 1.9.4 | 22 | 789 | - |
-| `semgrep` | success | semgrep 1.187.0 | 7 | 4591 | - |
-| `secrets` | success | detect-secrets installed + regex/entropy | 2 | 339 | - |
-| `deps` | skipped | static-manifest + OSV API v1 | 0 | 0 | No dependency manifests or lockfiles detected. |
-| `ast_python` | success | stdlib ast (Python 3.13.13) | 7 | 17 | - |
+| `bandit` | success | `__main__.py 1.9.4` | 22 | 789 | - |
+| `semgrep` | success | `semgrep 1.187.0` | 7 | 4591 | - |
+| `secrets` | success | `detect-secrets installed + regex/entropy` | 2 | 339 | - |
+| `deps` | skipped | `static-manifest + OSV API v1` | 0 | 0 | No dependency manifests or lockfiles detected. |
+| `ast_python` | success | `stdlib ast (Python 3.13.13)` | 7 | 17 | - |
 
 ## Top Riskiest Files
 
@@ -66,6 +66,7 @@
 **Why this is dangerous:** String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.
 
 **How to fix:**
+
 - Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).
 - Use ORM query builders safely without raw SQL string interpolation.
 - Apply least-privilege database roles for the application connection.
@@ -90,6 +91,7 @@
 **Why this is dangerous:** String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.
 
 **How to fix:**
+
 - Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).
 - Use ORM query builders safely without raw SQL string interpolation.
 - Apply least-privilege database roles for the application connection.
@@ -114,6 +116,7 @@
 **Why this is dangerous:** String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.
 
 **How to fix:**
+
 - Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).
 - Use ORM query builders safely without raw SQL string interpolation.
 - Apply least-privilege database roles for the application connection.
@@ -138,6 +141,7 @@
 **Why this is dangerous:** String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.
 
 **How to fix:**
+
 - Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).
 - Use ORM query builders safely without raw SQL string interpolation.
 - Apply least-privilege database roles for the application connection.
@@ -162,6 +166,7 @@
 **Why this is dangerous:** String interpolation or concatenation inside SQL statements allows attackers to break out of data literals and read, modify, or delete arbitrary database tables.
 
 **How to fix:**
+
 - Replace f-strings, %, .format(), and string concatenation with parameterized queries (? or %s placeholders).
 - Use ORM query builders safely without raw SQL string interpolation.
 - Apply least-privilege database roles for the application connection.
@@ -184,6 +189,7 @@
 **Why this is dangerous:** Production web frameworks running with debug=True expose detailed stack traces, environment secrets, and interactive debugging consoles capable of remote code execution.
 
 **How to fix:**
+
 - Disable debug=True in production and control development mode via explicit env flags defaulting to False.
 - Bind development servers to 127.0.0.1 rather than 0.0.0.0.
 
@@ -205,6 +211,7 @@
 **Why this is dangerous:** Production web frameworks running with debug=True expose detailed stack traces, environment secrets, and interactive debugging consoles capable of remote code execution.
 
 **How to fix:**
+
 - Disable debug=True in production and control development mode via explicit env flags defaulting to False.
 - Bind development servers to 127.0.0.1 rather than 0.0.0.0.
 
@@ -228,6 +235,7 @@
 **Why this is dangerous:** Credentials, private keys, or API tokens committed to source code can be extracted from repositories, build artifacts, and logs to hijack external services.
 
 **How to fix:**
+
 - Revoke and rotate the exposed credential immediately.
 - Load secrets exclusively from environment variables or a dedicated secrets manager.
 - Add pre-commit secret scanning hooks to block future commits.
@@ -252,6 +260,7 @@
 **Why this is dangerous:** Credentials, private keys, or API tokens committed to source code can be extracted from repositories, build artifacts, and logs to hijack external services.
 
 **How to fix:**
+
 - Revoke and rotate the exposed credential immediately.
 - Load secrets exclusively from environment variables or a dedicated secrets manager.
 - Add pre-commit secret scanning hooks to block future commits.
@@ -276,6 +285,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 11. [MEDIUM] Hardcoded Tmp Directory (`fnd_3e5e3a5e2d42`)
@@ -298,6 +308,7 @@
 **Why this is dangerous:** tempfile.mktemp() creates a race window between filename generation and opening, enabling local symlink/TOCTOU file overwrite attacks.
 
 **How to fix:**
+
 - Replace tempfile.mktemp() with tempfile.NamedTemporaryFile() or tempfile.TemporaryDirectory().
 
 ### 12. [MEDIUM] Request Without Timeout (`fnd_1495a27c4793`)
@@ -320,6 +331,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 13. [MEDIUM] Request Without Timeout (`fnd_5e07d1f3dc96`)
@@ -342,6 +354,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 14. [MEDIUM] Hardcoded Tmp Directory (`fnd_e287b9e05168`)
@@ -364,6 +377,7 @@
 **Why this is dangerous:** tempfile.mktemp() creates a race window between filename generation and opening, enabling local symlink/TOCTOU file overwrite attacks.
 
 **How to fix:**
+
 - Replace tempfile.mktemp() with tempfile.NamedTemporaryFile() or tempfile.TemporaryDirectory().
 
 ### 15. [MEDIUM] Hardcoded Tmp Directory (`fnd_f46507dbe6d2`)
@@ -386,6 +400,7 @@
 **Why this is dangerous:** tempfile.mktemp() creates a race window between filename generation and opening, enabling local symlink/TOCTOU file overwrite attacks.
 
 **How to fix:**
+
 - Replace tempfile.mktemp() with tempfile.NamedTemporaryFile() or tempfile.TemporaryDirectory().
 
 ### 16. [MEDIUM] Hardcoded Tmp Directory (`fnd_9c17d93712c2`)
@@ -408,6 +423,7 @@
 **Why this is dangerous:** tempfile.mktemp() creates a race window between filename generation and opening, enabling local symlink/TOCTOU file overwrite attacks.
 
 **How to fix:**
+
 - Replace tempfile.mktemp() with tempfile.NamedTemporaryFile() or tempfile.TemporaryDirectory().
 
 ### 17. [MEDIUM] Hardcoded Tmp Directory (`fnd_bf90ac082ab1`)
@@ -428,6 +444,7 @@
 **Why this is dangerous:** tempfile.mktemp() creates a race window between filename generation and opening, enabling local symlink/TOCTOU file overwrite attacks.
 
 **How to fix:**
+
 - Replace tempfile.mktemp() with tempfile.NamedTemporaryFile() or tempfile.TemporaryDirectory().
 
 ### 18. [LOW] Subprocess Without Shell Equals True (`fnd_efd55f522052`)
@@ -450,6 +467,7 @@
 **Why this is dangerous:** Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.
 
 **How to fix:**
+
 - Pass commands as an explicit argument list to subprocess.run(..., shell=False).
 - Validate and allowlist any user-controlled arguments (filenames, flags) strictly.
 - Avoid os.system(), os.popen(), and child_process.exec() entirely.
@@ -474,6 +492,7 @@
 **Why this is dangerous:** Python's standard `random` module uses Mersenne Twister, whose state can be reconstructed from observed outputs to predict reset tokens or session IDs.
 
 **How to fix:**
+
 - Replace random.* with the stdlib `secrets` module (secrets.token_urlsafe, secrets.randbelow) for tokens, keys, and OTPs.
 
 ### 20. [LOW] Try Except Pass (`fnd_ff237f5ad944`)
@@ -497,6 +516,7 @@
 **Why this is dangerous:** Static analysis flagged a pattern that violates secure coding hardening guidelines and increases attack surface.
 
 **How to fix:**
+
 - Review the highlighted line and verify untrusted inputs, error paths, and access controls are handled defensively.
 
 ### 21. [INFO] Blacklist (`fnd_3e63058c0751`)
@@ -519,6 +539,7 @@
 **Why this is dangerous:** Invoking an OS shell with untrusted input allows command chaining (;, &&, |, $()) leading directly to Remote Code Execution under the application service account.
 
 **How to fix:**
+
 - Pass commands as an explicit argument list to subprocess.run(..., shell=False).
 - Validate and allowlist any user-controlled arguments (filenames, flags) strictly.
 - Avoid os.system(), os.popen(), and child_process.exec() entirely.
