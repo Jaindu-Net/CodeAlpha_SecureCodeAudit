@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Reports — {{ scan.project_name }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Export Audit Reports — {{ scan.project_name }}</h1>
+  <p class="muted">All reports are generated offline from persisted scan data with secrets masked.</p>
+  <div class="toolbar">
+    <a class="btn btn-primary" href="/api/scans/{{ scan.scan_id }}/export/html">Download HTML Report</a>
+    <a class="btn" href="/api/scans/{{ scan.scan_id }}/export/md">Download Markdown Report</a>
+    <a class="btn" href="/api/scans/{{ scan.scan_id }}/export/json">Download JSON</a>
+    <a class="btn" href="/api/scans/{{ scan.scan_id }}/export/sarif">Download SARIF 2.1.0</a>
+    <a class="btn" href="/api/scans/{{ scan.scan_id }}/export/guide-md">Coding Guide (MD)</a>
+    <a class="btn" href="/api/scans/{{ scan.scan_id }}/export/guide-html">Coding Guide (HTML)</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Auto-Generated Secure Coding Guide Preview</h2>
+  <pre class="code-plain"><code>{{ guide_md }}</code></pre>
+</section>
+{% endblock %}

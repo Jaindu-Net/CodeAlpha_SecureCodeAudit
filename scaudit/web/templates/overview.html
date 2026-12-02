@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Overview — {{ scan.project_name }}{% endblock %}
+{% block content %}
+{% set sb = scan.score_breakdown %}
+<section class="card">
+  <div class="toolbar">
+    <div>
+      <h1 class="m-0">{{ scan.project_name }}</h1>
+      <p class="muted mono mt-4">{{ scan.scan_id }} &bull; {{ scan.target_display }} &bull; {{ scan.created_at }}</p>
+    </div>
+    <span class="spacer"></span>
+    <div class="score-row">
+      <span class="grade-badge grade-{{ sb.grade }}">{{ sb.grade }}</span>
+      <div>
+        <div class="score-main">{{ sb.score }} / 100</div>
+        <div class="muted">{{ sb.active_weighted_points }} weighted pts / {{ sb.kloc }} KLOC</div>
+      </div>
+    </div>
+  </div>
+  {% if sb.caps_applied %}
+  <p class="muted"><strong>Grade caps applied:</strong> {{ sb.caps_applied | join(", ") }}</p>
+  {% endif %}
+  <div class="grid-4 mt-12">
+    <div class="metric-card"><div class="muted">Critical / High</div><div class="metric-val">{{ sb.severity_counts.get('critical', 0) }} / {{ sb.severity_counts.get('high', 0) }}</div></div>
+    <div class="metric-card"><div class="muted">Medium / Low</div><div class="metric-val">{{ sb.severity_counts.get('medium', 0) }} / {{ sb.severity_counts.get('low', 0) }}</div></div>
+    <div class="metric-card"><div class="muted">Files / LOC</div><div class="metric-val">{{ scan.total_files }} / {{ scan.total_loc }}</div></div>
+    <div class="metric-card"><div class="muted">Skipped Files</div><div class="metric-val">{{ scan.skipped_files | length }}</div></div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <h3>Severity Distribution</h3>
+    <div class="chart-wrap"><canvas id="chart-severity"></canvas></div>
+  </div>
+  <div class="card">
+    <h3>OWASP Top 10:2025 Breakdown</h3>
+    <div class="chart-wrap"><canvas id="chart-owasp"></canvas></div>
+  </div>
+  <div class="card">
+    <h3>Language Breakdown (Files)</h3>
+    <div class="chart-wrap"><canvas id="chart-languages"></canvas></div>
+  </div>
+  <div class="card">
+    <h3>Tool Agreement &amp; Consensus</h3>
+    <div class="chart-wrap"><canvas id="chart-tools"></canvas></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>File Risk Heatmap</h2>
+  <p class="muted">Click any file block to jump directly to its findings.</p>
+  <div class="heatmap-grid">
+    {% for fe in heatmap_files %}
+    {% set bucket = 3 if fe.risk_score >= 40 else (2 if fe.risk_score >= 16 else (1 if fe.risk_score > 0 else 0)) %}
+    <a href="/scans/{{ scan.scan_id }}/findings?file={{ fe.rel_path | urlencode }}" class="heat-cell heat-{{ bucket }}">
+      <strong class="mono break-all">{{ fe.rel_path }}</strong>
+      <span class="muted">{{ fe.language }} &bull; {{ fe.finding_count }} hits &bull; Risk {{ fe.risk_score }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <h2>Top 10 Riskiest Files</h2>
+    {% if top_risky_files %}
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>File</th><th>Lang</th><th>Findings</th><th>Risk Score</th></tr></thead>
+        <tbody>
+          {% for fe in top_risky_files %}
+          <tr>
+            <td class="mono"><a href="/scans/{{ scan.scan_id }}/findings?file={{ fe.rel_path | urlencode }}">{{ fe.rel_path }}</a></td>
+            <td>{{ fe.language }}</td>
+            <td>{{ fe.finding_count }}</td>
+            <td><strong>{{ fe.risk_score }}</strong></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="muted">Zero risky files flagged.</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Analyzer Execution</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tool</th><th>Status</th><th>Findings</th><th>Time</th></tr></thead>
+        <tbody>
+          {% for tr in scan.tool_runs %}
+          <tr>
+            <td class="mono">{{ tr.tool_name }}</td>
+            <td>{{ tr.status.value }}{% if tr.error_message %}<br><span class="muted">{{ tr.error_message[:90] }}</span>{% endif %}</td>
+            <td>{{ tr.finding_count }}</td>
+            <td>{{ tr.duration_ms }} ms</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% if scan.skipped_files %}
+<section class="card">
+  <details>
+    <summary><strong>Skipped / Unsupported Files ({{ scan.skipped_files | length }})</strong></summary>
+    <div class="table-scroll mt-10">
+      <table>
+        <thead><tr><th>Path</th><th>Reason</th><th>Details</th></tr></thead>
+        <tbody>
+          {% for sf in scan.skipped_files[:100] %}
+          <tr><td class="mono">{{ sf.rel_path }}</td><td>{{ sf.reason }}</td><td class="muted">{{ sf.detail }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+{% endif %}
+
+<script type="application/json" id="overview-chart-data">{{ chart_payload | safe_json }}</script>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/charts.js"></script>
+{% endblock %}

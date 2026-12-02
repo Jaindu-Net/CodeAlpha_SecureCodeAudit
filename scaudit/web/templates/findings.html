@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Findings — {{ scan.project_name }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Findings ({{ findings | length }})</h1>
+  <form method="get" class="toolbar">
+    <input type="search" name="q" value="{{ filters.q }}" placeholder="Search title, file, CWE..." aria-label="Search findings" title="Search findings">
+    <select name="severity" aria-label="Filter by severity" title="Filter by severity">
+      <option value="">All Severities</option>
+      {% for s in ["critical", "high", "medium", "low", "info"] %}
+      <option value="{{ s }}" {% if filters.severity == s %}selected{% endif %}>{{ s | upper }}</option>
+      {% endfor %}
+    </select>
+    <select name="cwe" aria-label="Filter by CWE" title="Filter by CWE">
+      <option value="">All CWEs</option>
+      {% for c in options.cwes %}
+      <option value="{{ c }}" {% if filters.cwe == c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <select name="owasp" aria-label="Filter by OWASP category" title="Filter by OWASP category">
+      <option value="">All OWASP</option>
+      {% for o in options.owasps %}
+      <option value="{{ o }}" {% if filters.owasp == o %}selected{% endif %}>{{ o }}</option>
+      {% endfor %}
+    </select>
+    <select name="tool" aria-label="Filter by analyzer" title="Filter by analyzer">
+      <option value="">All Tools</option>
+      {% for t in options.tools %}
+      <option value="{{ t }}" {% if filters.tool == t %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+    <select name="status" aria-label="Filter by triage status" title="Filter by triage status">
+      <option value="">All Triage</option>
+      {% for st in ["open", "true_positive", "false_positive", "accepted_risk"] %}
+      <option value="{{ st }}" {% if filters.status == st %}selected{% endif %}>{{ st }}</option>
+      {% endfor %}
+    </select>
+    <select name="sort" aria-label="Sort findings" title="Sort findings">
+      <option value="severity" {% if filters.sort == "severity" %}selected{% endif %}>Sort: Severity</option>
+      <option value="cvss" {% if filters.sort == "cvss" %}selected{% endif %}>Sort: CVSS</option>
+      <option value="consensus" {% if filters.sort == "consensus" %}selected{% endif %}>Sort: Consensus</option>
+      <option value="file" {% if filters.sort == "file" %}selected{% endif %}>Sort: File</option>
+      <option value="cwe" {% if filters.sort == "cwe" %}selected{% endif %}>Sort: CWE</option>
+    </select>
+    <select name="group_by" aria-label="Group findings" title="Group findings">
+      <option value="none" {% if filters.group_by == "none" %}selected{% endif %}>Group: Flat</option>
+      <option value="file" {% if filters.group_by == "file" %}selected{% endif %}>Group: File</option>
+      <option value="owasp" {% if filters.group_by == "owasp" %}selected{% endif %}>Group: OWASP</option>
+      <option value="cwe" {% if filters.group_by == "cwe" %}selected{% endif %}>Group: CWE</option>
+    </select>
+    <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+    <a href="/scans/{{ scan.scan_id }}/findings" class="btn btn-sm">Reset</a>
+  </form>
+
+  <div class="toolbar">
+    <label><input type="checkbox" id="select-all-findings"> Select All</label>
+    <select id="bulk-triage-status" aria-label="Bulk triage status" title="Bulk triage status">
+      <option value="true_positive">True Positive</option>
+      <option value="false_positive">False Positive</option>
+      <option value="accepted_risk">Accepted Risk</option>
+      <option value="open">Open</option>
+    </select>
+    <input type="text" id="bulk-triage-comment" placeholder="Bulk triage comment..." aria-label="Bulk triage comment" title="Bulk triage comment">
+    <button type="button" class="btn btn-sm" id="bulk-triage-apply">Apply Bulk Triage</button>
+  </div>
+</section>
+
+{% for group_name, items in grouped.items() %}
+<section class="card">
+  {% if filters.group_by != "none" %}
+  <h2 class="mono">{{ group_name }} ({{ items | length }})</h2>
+  {% endif %}
+  {% if items %}
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Severity</th>
+          <th>Title</th>
+          <th>Location</th>
+          <th>CWE / OWASP</th>
+          <th>CVSS</th>
+          <th>Tools</th>
+          <th>Triage</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in items %}
+        <tr>
+          <td><input type="checkbox" class="finding-check" value="{{ f.id }}" aria-label="Select finding {{ f.title }}" title="Select finding"></td>
+          <td><span class="pill sev-{{ f.severity.value }}">{{ f.severity.value }}</span></td>
+          <td><a href="/scans/{{ scan.scan_id }}/findings/{{ f.id }}"><strong>{{ f.title }}</strong></a></td>
+          <td class="mono">{{ f.location.rel_path }}:{{ f.location.start_line }}</td>
+          <td><span class="badge">{{ f.cwe_id or "-" }}</span><br><span class="muted">{{ f.owasp_category.split(" - ")[0] }}</span></td>
+          <td class="mono">{{ f.cvss_score }}</td>
+          <td>{{ f.detected_by | join(", ") }}{% if f.consensus_count >= 2 %} <span class="badge">{{ f.consensus_count }}x</span>{% endif %}</td>
+          <td><span class="badge">{{ f.triage_status.value }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No findings matched the active filters.</p>
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/triage.js"></script>
+{% endblock %}

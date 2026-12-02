@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}{{ finding.title }} — Finding Detail{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="toolbar">
+    <a href="/scans/{{ scan.scan_id }}/findings" class="btn btn-sm">&larr; Back to Findings</a>
+    <span class="pill sev-{{ finding.severity.value }}">{{ finding.severity.value }}</span>
+    <span class="badge">Confidence: {{ finding.confidence.value }}</span>
+    <span class="badge">Consensus: {{ finding.consensus_count }} tool(s)</span>
+    <span class="spacer"></span>
+    <span class="mono muted">{{ finding.id }}</span>
+  </div>
+  <h1>{{ finding.title }}</h1>
+  <p class="mono">{{ finding.location.rel_path }}:{{ finding.location.start_line }}{% if finding.location.end_line > finding.location.start_line %}-{{ finding.location.end_line }}{% endif %}</p>
+  <p>{{ finding.description }}</p>
+
+  <div class="grid-4">
+    <div class="metric-card"><div class="muted">CWE</div><div><strong>{{ finding.cwe_id or "N/A" }}</strong><br><span class="muted">{{ finding.cwe_name }}</span></div></div>
+    <div class="metric-card"><div class="muted">OWASP Top 10:2025</div><div><strong>{{ finding.owasp_category }}</strong>{% if finding.owasp_2021_alias %}<br><span class="muted">2021 alias: {{ finding.owasp_2021_alias }}</span>{% endif %}</div></div>
+    <div class="metric-card"><div class="muted">CVSS v{{ finding.cvss_version }}</div><div><strong>{{ finding.cvss_score }}</strong><br><span class="mono muted">{{ finding.cvss_vector }}</span></div></div>
+    <div class="metric-card"><div class="muted">Reported By</div><div>{% for t in finding.detected_by %}<span class="badge">{{ t }}</span> {% endfor %}<br><span class="muted mono">{{ finding.source_rule_ids | join(", ") }}</span></div></div>
+  </div>
+  {% if finding.cvss_justification %}
+  <p class="muted mt-10"><strong>CVSS Justification:</strong> {{ finding.cvss_justification }}</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Vulnerable Code Context</h2>
+  {{ highlight_snippet(finding.location.snippet_masked, finding.location.rel_path, finding.location.start_line, finding.location.end_line) }}
+</section>
+
+{% if finding.taint_trace %}
+<section class="card">
+  <h2>Python Source-to-Sink Trace (Intra-Procedural)</h2>
+  <table>
+    <thead><tr><th>Role</th><th>Line</th><th>Symbol</th><th>Excerpt</th></tr></thead>
+    <tbody>
+      {% for hop in finding.taint_trace %}
+      <tr>
+        <td><span class="badge">{{ hop.role }}</span></td>
+        <td class="mono">{{ hop.line }}</td>
+        <td class="mono">{{ hop.symbol }}</td>
+        <td class="mono">{{ hop.excerpt }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<section class="grid-2">
+  <div class="card">
+    <h2>Why This Is Dangerous</h2>
+    <p>{{ finding.enrichment.why_dangerous }}</p>
+    <h3>How to Fix</h3>
+    {{ bullet_list(finding.enrichment.remediation_steps) }}
+  </div>
+  <div class="card">
+    <h2>Insecure vs. Secure Pattern</h2>
+    <p><strong>Insecure:</strong></p>
+    <pre class="code-plain"><code>{{ finding.enrichment.insecure_example }}</code></pre>
+    <p><strong>Secure:</strong></p>
+    <pre class="code-plain"><code>{{ finding.enrichment.secure_example }}</code></pre>
+  </div>
+</section>
+
+{% if patch_suggestion %}
+<section class="card">
+  <h2>Suggested Auto-Fix Patch (Dry-Run Preview)</h2>
+  <p class="muted">{{ patch_suggestion.rationale }} Run <code class="mono">scaudit fix {{ scan.scan_id }} --dry-run</code> to inspect or export.</p>
+  <pre class="code-plain"><code>{{ patch_suggestion.unified_diff }}</code></pre>
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>Triage Decision</h2>
+  <form id="single-triage-form" data-finding-id="{{ finding.id }}" class="toolbar">
+    <label for="triage-status" class="sr-only">Triage Status</label>
+    <select id="triage-status" aria-label="Triage Status" title="Triage Status">
+      <option value="open" {% if finding.triage_status.value == "open" %}selected{% endif %}>Open</option>
+      <option value="true_positive" {% if finding.triage_status.value == "true_positive" %}selected{% endif %}>True Positive</option>
+      <option value="false_positive" {% if finding.triage_status.value == "false_positive" %}selected{% endif %}>False Positive</option>
+      <option value="accepted_risk" {% if finding.triage_status.value == "accepted_risk" %}selected{% endif %}>Accepted Risk</option>
+    </select>
+    <input type="text" id="triage-comment" class="input-grow" value="{{ finding.triage_comment }}" placeholder="Add analyst note or justification..." aria-label="Triage comment" title="Triage comment">
+    <button type="submit" class="btn btn-primary">Save Triage</button>
+  </form>
+  <div id="triage-feedback" class="hidden"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/triage.js"></script>
+{% endblock %}

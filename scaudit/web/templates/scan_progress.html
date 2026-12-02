@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Live Scan Progress — {{ job.project_name }}{% endblock %}
+{% block content %}
+<section class="card" id="live-progress-root" data-job-id="{{ job.job_id }}">
+  <h1>Scanning: {{ job.project_name }}</h1>
+  <p id="live-status-text" class="muted">Connecting to progress stream...</p>
+  <p id="live-files-count" class="mono"></p>
+  <div id="live-error-box" class="alert-err hidden"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Analyzer</th>
+        <th>Status</th>
+        <th>Raw Findings</th>
+        <th>Duration</th>
+      </tr>
+    </thead>
+    <tbody id="live-tools-body"></tbody>
+  </table>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/sse.js"></script>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Compare Scans — SecureCodeAudit{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Compare Two Scans</h1>
+  <form method="get" class="toolbar">
+    <label>Baseline (A):
+      <select name="scan_a">
+        {% for s in scans %}
+        <option value="{{ s.scan_id }}" {% if s.scan_id == scan_a %}selected{% endif %}>{{ s.project_name }} ({{ s.scan_id }}) — {{ s.grade }} ({{ s.score }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Current (B):
+      <select name="scan_b">
+        {% for s in scans %}
+        <option value="{{ s.scan_id }}" {% if s.scan_id == scan_b %}selected{% endif %}>{{ s.project_name }} ({{ s.scan_id }}) — {{ s.grade }} ({{ s.score }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit" class="btn btn-primary btn-sm">Compare</button>
+  </form>
+</section>
+
+{% if comparison %}
+<section class="card">
+  <div class="grid-4">
+    <div class="metric-card"><div class="muted">Grade Change</div><div class="metric-val">{{ comparison.grade_a }} &rarr; {{ comparison.grade_b }}</div></div>
+    <div class="metric-card"><div class="muted">Score Delta</div><div class="metric-val">{% if comparison.score_delta >= 0 %}+{% endif %}{{ comparison.score_delta }}</div></div>
+    <div class="metric-card"><div class="muted">New Findings</div><div class="metric-val">{{ comparison.new_findings | length }}</div></div>
+    <div class="metric-card"><div class="muted">Fixed Findings</div><div class="metric-val">{{ comparison.fixed_findings | length }}</div></div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <h2>New Findings ({{ comparison.new_findings | length }})</h2>
+    {% for f in comparison.new_findings %}
+    <div class="diff-item">
+      <span class="pill sev-{{ f.severity.value }}">{{ f.severity.value }}</span>
+      <strong>{{ f.title }}</strong><br>
+      <span class="mono muted">{{ f.location.rel_path }}:{{ f.location.start_line }}</span>
+    </div>
+    {% else %}
+    <p class="muted">No new findings introduced.</p>
+    {% endfor %}
+  </div>
+  <div class="card">
+    <h2>Fixed Findings ({{ comparison.fixed_findings | length }})</h2>
+    {% for f in comparison.fixed_findings %}
+    <div class="diff-item">
+      <span class="pill sev-{{ f.severity.value }}">{{ f.severity.value }}</span>
+      <strong>{{ f.title }}</strong><br>
+      <span class="mono muted">{{ f.location.rel_path }}:{{ f.location.start_line }}</span>
+    </div>
+    {% else %}
+    <p class="muted">No previously reported findings fixed.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

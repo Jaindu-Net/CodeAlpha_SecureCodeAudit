@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Scan History — SecureCodeAudit{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Scan Score Trend</h1>
+  <div class="chart-wrap"><canvas id="chart-history-trend"></canvas></div>
+</section>
+
+<section class="card">
+  <h2>All Past Scans ({{ scans | length }})</h2>
+  {% if scans %}
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Scan ID</th>
+          <th>Project</th>
+          <th>Type</th>
+          <th>Grade</th>
+          <th>Score</th>
+          <th>Findings</th>
+          <th>Files / LOC</th>
+          <th>UTC Time</th>
+          <th>Open</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in scans %}
+        <tr>
+          <td class="mono">{{ s.scan_id }}</td>
+          <td><strong>{{ s.project_name }}</strong></td>
+          <td>{{ s.target_type }}</td>
+          <td><span class="grade-badge grade-{{ s.grade }} grade-badge-sm">{{ s.grade }}</span></td>
+          <td>{{ "%.1f"|format(s.score) }}</td>
+          <td>{{ s.total_findings }}</td>
+          <td>{{ s.total_files }} / {{ s.total_loc }}</td>
+          <td class="mono muted">{{ s.created_at }}</td>
+          <td><a class="btn btn-sm" href="/scans/{{ s.scan_id }}">View</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No scans in history yet.</p>
+  {% endif %}
+</section>
+<script type="application/json" id="history-trend-data">{{ trend_payload | safe_json }}</script>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/charts.js"></script>
+{% endblock %}

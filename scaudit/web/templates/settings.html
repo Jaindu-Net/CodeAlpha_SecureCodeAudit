@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Settings &amp; Health — SecureCodeAudit{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Analyzer &amp; Environment Health</h1>
+  <table>
+    <thead><tr><th>Analyzer</th><th>Status</th><th>Version</th><th>Hint</th></tr></thead>
+    <tbody>
+      {% for t in tools %}
+      <tr>
+        <td class="mono"><strong>{{ t.name }}</strong></td>
+        <td>{% if t.available %}<span class="pill sev-low">Ready</span>{% else %}<span class="pill sev-high">Missing</span>{% endif %}</td>
+        <td class="mono">{{ t.version or "-" }}</td>
+        <td class="muted">{{ t.hint or "-" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <h2>Safety &amp; Resource Limits</h2>
+    <table>
+      <tbody>
+        <tr><td>Max Archive Upload</td><td class="mono">{{ config.ingest.max_archive_bytes // (1024*1024) }} MiB</td></tr>
+        <tr><td>Max Extracted Total</td><td class="mono">{{ config.ingest.max_total_bytes // (1024*1024) }} MiB</td></tr>
+        <tr><td>Max Single File</td><td class="mono">{{ config.ingest.max_single_file_bytes // (1024*1024) }} MiB</td></tr>
+        <tr><td>Max File Count</td><td class="mono">{{ config.ingest.max_file_count }}</td></tr>
+        <tr><td>Max Compression Ratio</td><td class="mono">{{ config.ingest.max_compression_ratio }}:1</td></tr>
+        <tr><td>Per-Tool Timeout</td><td class="mono">{{ config.tool_timeout_seconds }} s</td></tr>
+        <tr><td>SQLite Database</td><td class="mono">{{ config.db_path }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Loaded Local Semgrep Rule Packs</h2>
+    {% if rule_files %}
+    {{ bullet_list(rule_files, mono=True) }}
+    {% else %}
+    <p class="muted">No local YAML rule files found.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

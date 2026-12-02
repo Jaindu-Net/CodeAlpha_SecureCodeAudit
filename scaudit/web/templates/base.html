@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}SecureCodeAudit{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="stylesheet" href="/static/css/pygments-dark.css" id="pygments-dark-css">
+  <link rel="stylesheet" href="/static/css/pygments-light.css" id="pygments-light-css" disabled>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">
+      <span class="brand-shield">SC</span>
+      <span>SecureCodeAudit</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link {% if active_nav == 'home' %}active{% endif %}" href="/">New Scan</a>
+      {% if scan is defined %}
+      <a class="nav-link {% if active_nav == 'overview' %}active{% endif %}" href="/scans/{{ scan.scan_id }}">Overview</a>
+      <a class="nav-link {% if active_nav == 'findings' %}active{% endif %}" href="/scans/{{ scan.scan_id }}/findings">Findings ({{ scan.findings|length }})</a>
+      <a class="nav-link {% if active_nav == 'reports' %}active{% endif %}" href="/scans/{{ scan.scan_id }}/reports">Reports</a>
+      {% endif %}
+      <a class="nav-link {% if active_nav == 'compare' %}active{% endif %}" href="/compare">Compare</a>
+      <a class="nav-link {% if active_nav == 'history' %}active{% endif %}" href="/history">History</a>
+      <a class="nav-link {% if active_nav == 'settings' %}active{% endif %}" href="/settings">Settings / Health</a>
+      <button type="button" class="btn btn-sm" id="theme-toggle">Light Mode</button>
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <script src="/static/vendor/chart.umd.min.js"></script>
+  <script src="/static/js/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

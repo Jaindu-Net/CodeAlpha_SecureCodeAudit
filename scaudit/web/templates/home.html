@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}SecureCodeAudit — Home & Upload{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Static Security Code Review</h1>
+  <p class="muted">Privacy-first local analysis. Uploaded files, folders, and archives are extracted into an isolated temporary sandbox and are <strong>never</strong> executed.</p>
+
+  <div class="dropzone" id="upload-dropzone">
+    <strong>Drag &amp; drop a code file, folder, or <code>.zip</code> / <code>.tar.gz</code> archive here</strong>
+    <p class="muted">Max archive {{ (limits.max_archive_bytes // (1024 * 1024)) }} MiB &bull; Max {{ limits.max_file_count }} files &bull; Zip-slip, symlink &amp; zip-bomb protected</p>
+    <div class="dropzone-actions">
+      <button type="button" class="btn btn-primary" id="btn-select-files">Select File(s) / Archive</button>
+      <button type="button" class="btn" id="btn-select-folder">Select Folder</button>
+    </div>
+    <input type="file" id="file-picker-input" multiple class="hidden" aria-label="Select files or archive" title="Select files or archive">
+    <input type="file" id="folder-picker-input" webkitdirectory multiple class="hidden" aria-label="Select project folder" title="Select project folder">
+  </div>
+
+  <div class="toolbar mt-16">
+    <span class="muted">Analyzers:</span>
+    <label><input type="checkbox" name="tool_opt" value="bandit" checked> Bandit</label>
+    <label><input type="checkbox" name="tool_opt" value="semgrep" checked> Semgrep</label>
+    <label><input type="checkbox" name="tool_opt" value="secrets" checked> Secrets</label>
+    <label><input type="checkbox" name="tool_opt" value="deps" checked> Dependencies (OSV)</label>
+    <label><input type="checkbox" name="tool_opt" value="ast_python" checked> Python AST</label>
+    <span class="spacer"></span>
+    <label><input type="checkbox" id="opt-offline"> Offline mode (skip OSV lookup)</label>
+  </div>
+
+  {% if allow_local_path_scan %}
+  <form id="local-path-form" class="toolbar">
+    <input type="text" id="local-path-input" class="input-grow" placeholder="Or scan a local path (e.g., D:\Projects\my_app or repo.zip)" aria-label="Local project path" title="Local project path">
+    <button type="submit" class="btn btn-primary">Scan Local Path</button>
+  </form>
+  {% else %}
+  <p class="muted">Local filesystem path scanning is disabled while bound to a remote interface.</p>
+  {% endif %}
+
+  <div id="upload-status" class="hidden"></div>
+</section>
+
+<section class="card">
+  <div class="toolbar">
+    <h2 class="m-0">Recent Scans</h2>
+    <span class="spacer"></span>
+    <a href="/history" class="btn btn-sm">View Full History</a>
+  </div>
+  {% if recent_scans %}
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Project</th>
+          <th>Grade</th>
+          <th>Score</th>
+          <th>Findings</th>
+          <th>Files / LOC</th>
+          <th>Timestamp (UTC)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in recent_scans %}
+        <tr>
+          <td><strong>{{ s.project_name }}</strong><br><span class="muted mono">{{ s.scan_id }}</span></td>
+          <td><span class="grade-badge grade-{{ s.grade }} grade-badge-md">{{ s.grade }}</span></td>
+          <td>{{ "%.1f"|format(s.score) }}</td>
+          <td>{{ s.total_findings }}</td>
+          <td>{{ s.total_files }} / {{ s.total_loc }}</td>
+          <td class="mono muted">{{ s.created_at }}</td>
+          <td><a class="btn btn-sm" href="/scans/{{ s.scan_id }}">Open</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No scans recorded yet. Upload code above or run <code class="mono">scaudit scan &lt;path&gt;</code> in your terminal.</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/upload.js"></script>
+{% endblock %}
